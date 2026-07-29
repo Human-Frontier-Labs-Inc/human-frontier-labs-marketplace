@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-tilt-switch. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="72" viewBox="62.0 -8.0 60.0 71.5">
+ <g id="breadboard">
+  <rect x="66.0" y="-4.0" width="52.0" height="63.5" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="88.0" y="27.8" font-family="monospace" font-size="9" fill="#9aa6bb" text-anchor="middle">tilt-switch</text>
+  <rect id="connector0pin" x="85.8" y="15.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="85.8" y="25.6" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="85.8" y="35.3" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

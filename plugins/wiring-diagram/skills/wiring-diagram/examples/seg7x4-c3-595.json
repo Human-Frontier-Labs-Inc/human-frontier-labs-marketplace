@@ -1,0 +1,600 @@
+{
+  "title": "4-digit 7-segment on ESP32-C3 SuperMini  \u2014  74HC595 drives the segments (7 GPIOs total)",
+  "width": 2100,
+  "height": 1250,
+  "routing": "ortho",
+  "components": [
+    {
+      "type": "bus",
+      "id": "v3",
+      "x1": 120,
+      "x2": 1980,
+      "y": 70,
+      "label": "3V3",
+      "color": "red"
+    },
+    {
+      "type": "bus",
+      "id": "gnd",
+      "x1": 120,
+      "x2": 1980,
+      "y": 1190,
+      "label": "GND",
+      "color": "black"
+    },
+    {
+      "id": "esp1",
+      "part": "esp32c3",
+      "x": 120,
+      "y": 430,
+      "w": 240
+    },
+    {
+      "id": "u1",
+      "part": "hc595",
+      "x": 620,
+      "y": 520
+    },
+    {
+      "id": "disp",
+      "part": "seg7x4",
+      "x": 1500,
+      "y": 150
+    },
+    {
+      "id": "r1",
+      "part": "resistor",
+      "x": 1080,
+      "y": 170,
+      "label": "220R\u00a0A"
+    },
+    {
+      "id": "r2",
+      "part": "resistor",
+      "x": 1080,
+      "y": 235,
+      "label": "220R\u00a0B"
+    },
+    {
+      "id": "r3",
+      "part": "resistor",
+      "x": 1080,
+      "y": 300,
+      "label": "220R\u00a0C"
+    },
+    {
+      "id": "r4",
+      "part": "resistor",
+      "x": 1080,
+      "y": 365,
+      "label": "220R\u00a0D"
+    },
+    {
+      "id": "r5",
+      "part": "resistor",
+      "x": 1080,
+      "y": 430,
+      "label": "220R\u00a0E"
+    },
+    {
+      "id": "r6",
+      "part": "resistor",
+      "x": 1080,
+      "y": 495,
+      "label": "220R\u00a0F"
+    },
+    {
+      "id": "r7",
+      "part": "resistor",
+      "x": 1080,
+      "y": 560,
+      "label": "220R\u00a0G"
+    },
+    {
+      "id": "r8",
+      "part": "resistor",
+      "x": 1080,
+      "y": 625,
+      "label": "220R\u00a0DP"
+    },
+    {
+      "id": "q1",
+      "part": "npn",
+      "x": 1290,
+      "y": 900,
+      "label": "dig1"
+    },
+    {
+      "id": "q2",
+      "part": "npn",
+      "x": 1470,
+      "y": 900,
+      "label": "dig2"
+    },
+    {
+      "id": "q3",
+      "part": "npn",
+      "x": 1650,
+      "y": 900,
+      "label": "dig3"
+    },
+    {
+      "id": "q4",
+      "part": "npn",
+      "x": 1830,
+      "y": 900,
+      "label": "dig4"
+    },
+    {
+      "id": "rb1",
+      "part": "resistor",
+      "x": 700,
+      "y": 860,
+      "label": "1k"
+    },
+    {
+      "id": "rb2",
+      "part": "resistor",
+      "x": 700,
+      "y": 925,
+      "label": "1k"
+    },
+    {
+      "id": "rb3",
+      "part": "resistor",
+      "x": 700,
+      "y": 990,
+      "label": "1k"
+    },
+    {
+      "id": "rb4",
+      "part": "resistor",
+      "x": 700,
+      "y": 1055,
+      "label": "1k"
+    }
+  ],
+  "wires": [
+    {
+      "from": [
+        "esp1",
+        "3V3"
+      ],
+      "to": [
+        "v3"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "esp1",
+        "GND"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "esp1",
+        "IO3"
+      ],
+      "to": [
+        "u1",
+        "DS"
+      ],
+      "color": "green"
+    },
+    {
+      "from": [
+        "esp1",
+        "IO4"
+      ],
+      "to": [
+        "u1",
+        "SHCP"
+      ],
+      "color": "yellow"
+    },
+    {
+      "from": [
+        "esp1",
+        "IO5"
+      ],
+      "to": [
+        "u1",
+        "STCP"
+      ],
+      "color": "orange"
+    },
+    {
+      "from": [
+        "u1",
+        "VCC"
+      ],
+      "to": [
+        "v3"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "u1",
+        "MR"
+      ],
+      "to": [
+        "v3"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "u1",
+        "GND"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "u1",
+        "OE"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "u1",
+        "QA"
+      ],
+      "to": [
+        "r1",
+        "Pin 0"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "u1",
+        "QB"
+      ],
+      "to": [
+        "r2",
+        "Pin 0"
+      ],
+      "color": "orange"
+    },
+    {
+      "from": [
+        "u1",
+        "QC"
+      ],
+      "to": [
+        "r3",
+        "Pin 0"
+      ],
+      "color": "yellow"
+    },
+    {
+      "from": [
+        "u1",
+        "QD"
+      ],
+      "to": [
+        "r4",
+        "Pin 0"
+      ],
+      "color": "green"
+    },
+    {
+      "from": [
+        "u1",
+        "QE"
+      ],
+      "to": [
+        "r5",
+        "Pin 0"
+      ],
+      "color": "blue"
+    },
+    {
+      "from": [
+        "u1",
+        "QF"
+      ],
+      "to": [
+        "r6",
+        "Pin 0"
+      ],
+      "color": "violet"
+    },
+    {
+      "from": [
+        "u1",
+        "QG"
+      ],
+      "to": [
+        "r7",
+        "Pin 0"
+      ],
+      "color": "brown"
+    },
+    {
+      "from": [
+        "u1",
+        "QH"
+      ],
+      "to": [
+        "r8",
+        "Pin 0"
+      ],
+      "color": "gray"
+    },
+    {
+      "from": [
+        "r1",
+        "Pin 1"
+      ],
+      "to": [
+        "disp",
+        "A"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "r2",
+        "Pin 1"
+      ],
+      "to": [
+        "disp",
+        "B"
+      ],
+      "color": "orange"
+    },
+    {
+      "from": [
+        "r3",
+        "Pin 1"
+      ],
+      "to": [
+        "disp",
+        "C"
+      ],
+      "color": "yellow"
+    },
+    {
+      "from": [
+        "r4",
+        "Pin 1"
+      ],
+      "to": [
+        "disp",
+        "D"
+      ],
+      "color": "green"
+    },
+    {
+      "from": [
+        "r5",
+        "Pin 1"
+      ],
+      "to": [
+        "disp",
+        "E"
+      ],
+      "color": "blue"
+    },
+    {
+      "from": [
+        "r6",
+        "Pin 1"
+      ],
+      "to": [
+        "disp",
+        "F"
+      ],
+      "color": "violet"
+    },
+    {
+      "from": [
+        "r7",
+        "Pin 1"
+      ],
+      "to": [
+        "disp",
+        "G"
+      ],
+      "color": "brown"
+    },
+    {
+      "from": [
+        "r8",
+        "Pin 1"
+      ],
+      "to": [
+        "disp",
+        "DP"
+      ],
+      "color": "gray"
+    },
+    {
+      "from": [
+        "esp1",
+        "IO6"
+      ],
+      "to": [
+        "rb1",
+        "Pin 0"
+      ],
+      "color": "cyan"
+    },
+    {
+      "from": [
+        "esp1",
+        "IO7"
+      ],
+      "to": [
+        "rb2",
+        "Pin 0"
+      ],
+      "color": "pink"
+    },
+    {
+      "from": [
+        "esp1",
+        "IO10"
+      ],
+      "to": [
+        "rb3",
+        "Pin 0"
+      ],
+      "color": "purple"
+    },
+    {
+      "from": [
+        "esp1",
+        "IO1"
+      ],
+      "to": [
+        "rb4",
+        "Pin 0"
+      ],
+      "color": "blue"
+    },
+    {
+      "from": [
+        "rb1",
+        "Pin 1"
+      ],
+      "to": [
+        "q1",
+        "B"
+      ],
+      "color": "cyan"
+    },
+    {
+      "from": [
+        "rb2",
+        "Pin 1"
+      ],
+      "to": [
+        "q2",
+        "B"
+      ],
+      "color": "pink"
+    },
+    {
+      "from": [
+        "rb3",
+        "Pin 1"
+      ],
+      "to": [
+        "q3",
+        "B"
+      ],
+      "color": "purple"
+    },
+    {
+      "from": [
+        "rb4",
+        "Pin 1"
+      ],
+      "to": [
+        "q4",
+        "B"
+      ],
+      "color": "blue"
+    },
+    {
+      "from": [
+        "disp",
+        "DIG1"
+      ],
+      "to": [
+        "q1",
+        "C"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "disp",
+        "DIG2"
+      ],
+      "to": [
+        "q2",
+        "C"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "disp",
+        "DIG3"
+      ],
+      "to": [
+        "q3",
+        "C"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "disp",
+        "DIG4"
+      ],
+      "to": [
+        "q4",
+        "C"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "q1",
+        "E"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "q2",
+        "E"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "q3",
+        "E"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "q4",
+        "E"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    }
+  ]
+}

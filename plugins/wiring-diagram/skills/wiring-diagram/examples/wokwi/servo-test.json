@@ -1,0 +1,18 @@
+{"title":"generated-part smoke test: ESP32-C3 + servo + HC-SR04","width":1500,"height":800,
+ "routing":"ortho",
+ "components":[
+  {"type":"bus","id":"gnd","x1":100,"x2":1400,"y":740,"label":"GND","color":"black"},
+  {"type":"bus","id":"v5","x1":100,"x2":1400,"y":60,"label":"5V","color":"red"},
+  {"id":"esp1","part":"esp32c3","x":120,"y":330,"w":240},
+  {"id":"sv1","part":"wokwi_servo","x":700,"y":180},
+  {"id":"us1","part":"wokwi_hc_sr04","x":1050,"y":420}],
+ "wires":[
+  {"from":["esp1","5V"],"to":["v5"],"color":"red"},
+  {"from":["esp1","GND"],"to":["gnd"],"color":"black"},
+  {"from":["sv1","V+"],"to":["v5"],"color":"red"},
+  {"from":["sv1","GND"],"to":["gnd"],"color":"black"},
+  {"from":["esp1","IO3"],"to":["sv1","PWM"],"color":"orange"},
+  {"from":["us1","VCC"],"to":["v5"],"color":"red"},
+  {"from":["us1","GND"],"to":["gnd"],"color":"black"},
+  {"from":["esp1","IO4"],"to":["us1","TRIG"],"color":"green"},
+  {"from":["esp1","IO5"],"to":["us1","ECHO"],"color":"blue"}]}

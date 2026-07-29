@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-servo. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="71" viewBox="-26.0 24.0 60.0 71.0">
+ <g id="breadboard">
+  <rect x="-22.0" y="28.0" width="52.0" height="63.0" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="0.0" y="59.5" font-family="monospace" font-size="16" fill="#9aa6bb" text-anchor="middle">servo</text>
+  <rect id="connector0pin" x="-2.2" y="47.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="-2.2" y="57.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="-2.2" y="66.8" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

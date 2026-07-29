@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-ds1307. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="91" viewBox="-16.5 -11.0 60.0 91.0">
+ <g id="breadboard">
+  <rect x="-12.5" y="-7.0" width="52.0" height="83.0" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="9.5" y="34.5" font-family="monospace" font-size="15" fill="#9aa6bb" text-anchor="middle">ds1307</text>
+  <rect id="connector0pin" x="7.3" y="12.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="7.3" y="22.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="7.3" y="32.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="7.3" y="41.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector4pin" x="7.3" y="51.8" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

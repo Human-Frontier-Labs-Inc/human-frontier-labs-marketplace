@@ -4,3 +4,8 @@ Exception: lm386breadboard.svg is a clean generic DIP-8 body authored for this r
 (not from Fritzing) — reusable for any DIP-8 chip by changing the face text + pin map.
 
 esp32c3supermini.svg: ESP32-C3 SuperMini part by 'vanepp' via forum.fritzing.org (CC-BY-SA).
+
+esp32wroom32e.svg / hub75panel.svg: clean generic bodies authored for this repo (not from
+Fritzing) -- no real ESP32-WROOM-32E DevKitC or 64x32 HUB75 breadboard graphic was found in
+the fritzing-parts/adafruit-fritzing clones. Pinouts are real (Espressif ESP32-DevKitC-32E
+reference layout; standard HUB75 16-pin IDC order), graphics are generic.

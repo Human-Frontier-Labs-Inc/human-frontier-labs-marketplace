@@ -196,5 +196,855 @@
    "BL": "t7"
   },
   "label": "ST7789 1.54in (generic 7-pin)"
+ },
+ "diode": {
+  "fzp": "diode.fzp",
+  "svg": "diode.svg",
+  "pins": {
+   "cathode": "connector0pin",
+   "anode": "connector1pin"
+  },
+  "label": "Diode (1N4001/1N4148)"
+ },
+ "ky040": {
+  "fzp": "(hand-authored KY-040 rotary encoder module)",
+  "svg": "ky040.svg",
+  "label": "KY-040 rotary encoder",
+  "pins": {
+   "CLK": "connector0pin",
+   "DT": "connector1pin",
+   "SW": "connector2pin",
+   "+": "connector3pin",
+   "GND": "connector4pin"
+  },
+  "note": "Module has 10k pullups on CLK and DT but NOT on SW - SW needs a pullup on the MCU pin, so it cannot use an input-only pin (ESP32 GPIO34/35/36/39)."
+ },
+ "rgb8x8": {
+  "fzp": "matrix.fzp",
+  "svg": "rgb8x8.svg",
+  "label": "WS2812 8x8",
+  "pins": {
+   "DIN": "connector0pin",
+   "GND": "connector7pin",
+   "5V": "connector8pin",
+   "DOUT": "connector15pin"
+  }
+ },
+ "hdr3": {
+  "fzp": "generic-male-header_3.fzp",
+  "svg": "hdr3.svg",
+  "label": "3-pin header",
+  "pins": {
+   "SIG": "connector0terminal",
+   "5V": "connector1terminal",
+   "GND": "connector2terminal"
+  }
+ },
+ "esp32wroom32e": {
+  "fzp": "(hand-authored generic 38-pin DevKitC body, real ESP32-DevKitC-32E pinout)",
+  "svg": "esp32wroom32e.svg",
+  "label": "ESP32-WROOM-32E DevKitC (38-pin)",
+  "pins": {
+   "GPIO25": "gpio25",
+   "GPIO26": "gpio26",
+   "GPIO27": "gpio27",
+   "GPIO14": "gpio14",
+   "GPIO12": "gpio12",
+   "GPIO13": "gpio13",
+   "GPIO23": "gpio23",
+   "GPIO19": "gpio19",
+   "GPIO5": "gpio5",
+   "GPIO17": "gpio17",
+   "GPIO16": "gpio16",
+   "GPIO4": "gpio4",
+   "GPIO15": "gpio15",
+   "5V": "v5",
+   "GND": "gnd",
+   "3V3": "v3v3",
+   "GND2": "gnd2",
+   "GND3": "gnd3",
+   "GPIO36": "gpio36",
+   "GPIO39": "gpio39",
+   "GPIO34": "gpio34",
+   "GPIO35": "gpio35",
+   "GPIO32": "gpio32",
+   "GPIO33": "gpio33",
+   "GPIO22": "gpio22",
+   "GPIO21": "gpio21",
+   "GPIO18": "gpio18",
+   "GPIO0": "gpio0",
+   "GPIO2": "gpio2"
+  },
+  "note": "GPIO34/35/36/39 are INPUT-ONLY and have no internal pullups. GPIO0/2/12/15 are strapping pins. GPIO6-11 are flash and are deliberately not exposed. GPIO25/26 are the only true DAC pins."
+ },
+ "hub75panel": {
+  "fzp": "(hand-authored generic 64x32 HUB75 panel back: 16-pin 2x8 IDC logic header, real pinout, + separate 2-pin power leads)",
+  "svg": "hub75panel.svg",
+  "label": "64x32 HUB75 RGB LED Matrix (P2.5)",
+  "pins": {
+   "R1": "r1",
+   "G1": "g1",
+   "B1": "b1",
+   "R2": "r2",
+   "G2": "g2",
+   "B2": "b2",
+   "A": "a",
+   "B": "b",
+   "C": "c",
+   "D": "d",
+   "CLK": "clk",
+   "LAT": "lat",
+   "OE": "oe",
+   "GND": "gnd",
+   "PWR5V": "pwr5v",
+   "PWRGND": "pwrgnd"
+  }
+ },
+ "opamp": {
+  "fzp": "(hand-authored DIP-style body, IN-/IN+/OUT/V+/V-)",
+  "svg": "opamp_horizontal.svg",
+  "label": "Op-amp (DIP)",
+  "pins": {
+   "IN-": "connector0pin",
+   "IN+": "connector1pin",
+   "OUT": "connector2pin",
+   "V+": "connector3pin",
+   "V-": "connector4pin"
+  }
+ },
+ "mosfet": {
+  "fzp": "(hand-authored TO-92 3-leg body, G/D/S)",
+  "svg": "mosfet_to92.svg",
+  "label": "MOSFET (TO-92)",
+  "pins": {
+   "G": "connector0pin",
+   "D": "connector1pin",
+   "S": "connector2pin"
+  }
+ },
+ "inductor": {
+  "fzp": "(hand-authored axial 2-leg coil body)",
+  "svg": "inductor_axial.svg",
+  "label": "Axial inductor",
+  "pins": {
+   "Pin 0": "connector0pin",
+   "Pin 1": "connector1pin"
+  }
+ },
+ "battery": {
+  "fzp": "(hand-authored 2-lead DC supply / battery pack)",
+  "svg": "battery_cell.svg",
+  "label": "DC supply",
+  "pins": {
+   "+": "connector0pin",
+   "-": "connector1pin"
+  }
+ },
+ "seg7x4": {
+  "fzp": "(hand-authored bare 12-pin 4-digit 7-segment display)",
+  "svg": "seg7x4.svg",
+  "label": "4-digit 7-segment (12-pin)",
+  "pins": {
+   "E": "connector0pin",
+   "D": "connector1pin",
+   "DP": "connector2pin",
+   "C": "connector3pin",
+   "G": "connector4pin",
+   "DIG4": "connector5pin",
+   "B": "connector6pin",
+   "DIG3": "connector7pin",
+   "DIG2": "connector8pin",
+   "F": "connector9pin",
+   "A": "connector10pin",
+   "DIG1": "connector11pin"
+  }
+ },
+ "hc595": {
+  "fzp": "(hand-authored DIP-16 body)",
+  "svg": "ic_dip16.svg",
+  "label": "74HC595 shift register",
+  "pins": {
+   "QB": "connector0pin",
+   "QC": "connector1pin",
+   "QD": "connector2pin",
+   "QE": "connector3pin",
+   "QF": "connector4pin",
+   "QG": "connector5pin",
+   "QH": "connector6pin",
+   "GND": "connector7pin",
+   "QH'": "connector8pin",
+   "MR": "connector9pin",
+   "SHCP": "connector10pin",
+   "STCP": "connector11pin",
+   "OE": "connector12pin",
+   "DS": "connector13pin",
+   "QA": "connector14pin",
+   "VCC": "connector15pin"
+  }
+ },
+ "seg7x1": {
+  "fzp": "(hand-authored bare 10-pin single-digit 7-segment display)",
+  "svg": "seg7x1.svg",
+  "label": "1-digit 7-segment (10-pin)",
+  "pins": {
+   "E": "connector0pin",
+   "D": "connector1pin",
+   "COM": "connector2pin",
+   "C": "connector3pin",
+   "DP": "connector4pin",
+   "B": "connector5pin",
+   "A": "connector6pin",
+   "COM2": "connector7pin",
+   "F": "connector8pin",
+   "G": "connector9pin"
+  }
+ },
+ "cobfil": {
+  "fzp": "(hand-authored 38mm COB LED filament, ~3V, 2-lead, non-addressable)",
+  "svg": "cobfil.svg",
+  "label": "COB filament 38mm 3V",
+  "pins": {
+   "+": "connector0pin",
+   "-": "connector1pin"
+  }
+ },
+ "wokwi_analog_joystick": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_analog_joystick.svg",
+  "label": "analog-joystick",
+  "wokwi_type": "wokwi-analog-joystick",
+  "pins": {
+   "VCC": "connector0pin",
+   "VERT": "connector1pin",
+   "HORZ": "connector2pin",
+   "SEL": "connector3pin",
+   "GND": "connector4pin"
+  }
+ },
+ "wokwi_arduino_mega": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_arduino_mega.svg",
+  "label": "arduino-mega",
+  "wokwi_type": "wokwi-arduino-mega",
+  "pins": {
+   "SCL": "connector0pin",
+   "SDA": "connector1pin",
+   "AREF": "connector2pin",
+   "GND.1": "connector3pin",
+   "13": "connector4pin",
+   "12": "connector5pin",
+   "11": "connector6pin",
+   "10": "connector7pin",
+   "9": "connector8pin",
+   "8": "connector9pin",
+   "7": "connector10pin",
+   "6": "connector11pin",
+   "5": "connector12pin",
+   "4": "connector13pin",
+   "3": "connector14pin",
+   "2": "connector15pin",
+   "1": "connector16pin",
+   "0": "connector17pin",
+   "14": "connector18pin",
+   "15": "connector19pin",
+   "16": "connector20pin",
+   "17": "connector21pin",
+   "18": "connector22pin",
+   "19": "connector23pin",
+   "20": "connector24pin",
+   "21": "connector25pin",
+   "5V.1": "connector26pin",
+   "5V.2": "connector27pin",
+   "22": "connector28pin",
+   "23": "connector29pin",
+   "24": "connector30pin",
+   "25": "connector31pin",
+   "26": "connector32pin",
+   "27": "connector33pin",
+   "28": "connector34pin",
+   "29": "connector35pin",
+   "30": "connector36pin",
+   "31": "connector37pin",
+   "32": "connector38pin",
+   "33": "connector39pin",
+   "34": "connector40pin",
+   "35": "connector41pin",
+   "36": "connector42pin",
+   "37": "connector43pin",
+   "38": "connector44pin",
+   "39": "connector45pin",
+   "40": "connector46pin",
+   "41": "connector47pin",
+   "42": "connector48pin",
+   "43": "connector49pin",
+   "44": "connector50pin",
+   "45": "connector51pin",
+   "46": "connector52pin",
+   "47": "connector53pin",
+   "48": "connector54pin",
+   "49": "connector55pin",
+   "50": "connector56pin",
+   "51": "connector57pin",
+   "52": "connector58pin",
+   "53": "connector59pin",
+   "GND.4": "connector60pin",
+   "GND.5": "connector61pin",
+   "IOREF": "connector62pin",
+   "RESET": "connector63pin",
+   "3.3V": "connector64pin",
+   "5V": "connector65pin",
+   "GND.2": "connector66pin",
+   "GND.3": "connector67pin",
+   "VIN": "connector68pin",
+   "A0": "connector69pin",
+   "A1": "connector70pin",
+   "A2": "connector71pin",
+   "A3": "connector72pin",
+   "A4": "connector73pin",
+   "A5": "connector74pin",
+   "A6": "connector75pin",
+   "A7": "connector76pin",
+   "A8": "connector77pin",
+   "A9": "connector78pin",
+   "A10": "connector79pin",
+   "A11": "connector80pin",
+   "A12": "connector81pin",
+   "A13": "connector82pin",
+   "A14": "connector83pin",
+   "A15": "connector84pin"
+  }
+ },
+ "wokwi_arduino_nano": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_arduino_nano.svg",
+  "label": "arduino-nano",
+  "wokwi_type": "wokwi-arduino-nano",
+  "pins": {
+   "12": "connector0pin",
+   "11": "connector1pin",
+   "10": "connector2pin",
+   "9": "connector3pin",
+   "8": "connector4pin",
+   "7": "connector5pin",
+   "6": "connector6pin",
+   "5": "connector7pin",
+   "4": "connector8pin",
+   "3": "connector9pin",
+   "2": "connector10pin",
+   "GND.2": "connector11pin",
+   "RESET.2": "connector12pin",
+   "0": "connector13pin",
+   "1": "connector14pin",
+   "13": "connector15pin",
+   "3.3V": "connector16pin",
+   "AREF": "connector17pin",
+   "A0": "connector18pin",
+   "A1": "connector19pin",
+   "A2": "connector20pin",
+   "A3": "connector21pin",
+   "A4": "connector22pin",
+   "A5": "connector23pin",
+   "A6": "connector24pin",
+   "A7": "connector25pin",
+   "5V": "connector26pin",
+   "RESET": "connector27pin",
+   "GND.1": "connector28pin",
+   "VIN": "connector29pin",
+   "12.2": "connector30pin",
+   "5V.2": "connector31pin",
+   "13.2": "connector32pin",
+   "11.2": "connector33pin",
+   "RESET.3": "connector34pin",
+   "GND.3": "connector35pin"
+  }
+ },
+ "wokwi_arduino_uno": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_arduino_uno.svg",
+  "label": "arduino-uno",
+  "wokwi_type": "wokwi-arduino-uno",
+  "pins": {
+   "A5.2": "connector0pin",
+   "A4.2": "connector1pin",
+   "AREF": "connector2pin",
+   "GND.1": "connector3pin",
+   "13": "connector4pin",
+   "12": "connector5pin",
+   "11": "connector6pin",
+   "10": "connector7pin",
+   "9": "connector8pin",
+   "8": "connector9pin",
+   "7": "connector10pin",
+   "6": "connector11pin",
+   "5": "connector12pin",
+   "4": "connector13pin",
+   "3": "connector14pin",
+   "2": "connector15pin",
+   "1": "connector16pin",
+   "0": "connector17pin",
+   "IOREF": "connector18pin",
+   "RESET": "connector19pin",
+   "3.3V": "connector20pin",
+   "5V": "connector21pin",
+   "GND.2": "connector22pin",
+   "GND.3": "connector23pin",
+   "VIN": "connector24pin",
+   "A0": "connector25pin",
+   "A1": "connector26pin",
+   "A2": "connector27pin",
+   "A3": "connector28pin",
+   "A4": "connector29pin",
+   "A5": "connector30pin"
+  }
+ },
+ "wokwi_big_sound_sensor": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_big_sound_sensor.svg",
+  "label": "big-sound-sensor",
+  "wokwi_type": "wokwi-big-sound-sensor",
+  "pins": {
+   "AOUT": "connector0pin",
+   "GND": "connector1pin",
+   "VCC": "connector2pin",
+   "DOUT": "connector3pin"
+  }
+ },
+ "wokwi_buzzer": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_buzzer.svg",
+  "label": "buzzer",
+  "wokwi_type": "wokwi-buzzer",
+  "pins": {
+   "1": "connector0pin",
+   "2": "connector1pin"
+  }
+ },
+ "wokwi_dht22": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_dht22.svg",
+  "label": "dht22",
+  "wokwi_type": "wokwi-dht22",
+  "pins": {
+   "VCC": "connector0pin",
+   "SDA": "connector1pin",
+   "NC": "connector2pin",
+   "GND": "connector3pin"
+  }
+ },
+ "wokwi_dip_switch_8": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_dip_switch_8.svg",
+  "label": "dip-switch-8",
+  "wokwi_type": "wokwi-dip-switch-8",
+  "pins": {
+   "1a": "connector0pin",
+   "2a": "connector1pin",
+   "3a": "connector2pin",
+   "4a": "connector3pin",
+   "5a": "connector4pin",
+   "6a": "connector5pin",
+   "7a": "connector6pin",
+   "8a": "connector7pin",
+   "8b": "connector8pin",
+   "7b": "connector9pin",
+   "6b": "connector10pin",
+   "5b": "connector11pin",
+   "4b": "connector12pin",
+   "3b": "connector13pin",
+   "2b": "connector14pin",
+   "1b": "connector15pin"
+  }
+ },
+ "wokwi_ds1307": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_ds1307.svg",
+  "label": "ds1307",
+  "wokwi_type": "wokwi-ds1307",
+  "pins": {
+   "GND": "connector0pin",
+   "5V": "connector1pin",
+   "SDA": "connector2pin",
+   "SCL": "connector3pin",
+   "SQW": "connector4pin"
+  }
+ },
+ "wokwi_esp32_devkit_v1": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_esp32_devkit_v1.svg",
+  "label": "esp32-devkit-v1",
+  "wokwi_type": "wokwi-esp32-devkit-v1",
+  "pins": {
+   "VIN": "connector0pin",
+   "GND.2": "connector1pin",
+   "D13": "connector2pin",
+   "D12": "connector3pin",
+   "D14": "connector4pin",
+   "D27": "connector5pin",
+   "D26": "connector6pin",
+   "D25": "connector7pin",
+   "D33": "connector8pin",
+   "D32": "connector9pin",
+   "D35": "connector10pin",
+   "D34": "connector11pin",
+   "VN": "connector12pin",
+   "VP": "connector13pin",
+   "EN": "connector14pin",
+   "3V3": "connector15pin",
+   "GND.1": "connector16pin",
+   "D15": "connector17pin",
+   "D2": "connector18pin",
+   "D4": "connector19pin",
+   "RX2": "connector20pin",
+   "TX2": "connector21pin",
+   "D5": "connector22pin",
+   "D18": "connector23pin",
+   "D19": "connector24pin",
+   "D21": "connector25pin",
+   "RX0": "connector26pin",
+   "TX0": "connector27pin",
+   "D22": "connector28pin",
+   "D23": "connector29pin"
+  },
+  "note": "Generic 30-pin Wokwi devkit with D-prefixed pin names - for Willy's real board use esp32wroom32e (38-pin DevKitC, GPIO-prefixed, carries the input-only/strapping/DAC notes)."
+ },
+ "wokwi_flame_sensor": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_flame_sensor.svg",
+  "label": "flame-sensor",
+  "wokwi_type": "wokwi-flame-sensor",
+  "pins": {
+   "VCC": "connector0pin",
+   "GND": "connector1pin",
+   "DOUT": "connector2pin",
+   "AOUT": "connector3pin"
+  }
+ },
+ "wokwi_franzininho": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_franzininho.svg",
+  "label": "franzininho",
+  "wokwi_type": "wokwi-franzininho",
+  "pins": {
+   "GND.1": "connector0pin",
+   "VCC.1": "connector1pin",
+   "PB4": "connector2pin",
+   "PB5": "connector3pin",
+   "PB3": "connector4pin",
+   "PB2": "connector5pin",
+   "PB1": "connector6pin",
+   "PB0": "connector7pin",
+   "VIN": "connector8pin",
+   "GND.2": "connector9pin",
+   "VCC.2": "connector10pin"
+  }
+ },
+ "wokwi_gas_sensor": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_gas_sensor.svg",
+  "label": "gas-sensor",
+  "wokwi_type": "wokwi-gas-sensor",
+  "pins": {
+   "AOUT": "connector0pin",
+   "DOUT": "connector1pin",
+   "GND": "connector2pin",
+   "VCC": "connector3pin"
+  }
+ },
+ "wokwi_hc_sr04": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_hc_sr04.svg",
+  "label": "hc-sr04",
+  "wokwi_type": "wokwi-hc-sr04",
+  "pins": {
+   "VCC": "connector0pin",
+   "TRIG": "connector1pin",
+   "ECHO": "connector2pin",
+   "GND": "connector3pin"
+  }
+ },
+ "wokwi_heart_beat_sensor": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_heart_beat_sensor.svg",
+  "label": "heart-beat-sensor",
+  "wokwi_type": "wokwi-heart-beat-sensor",
+  "pins": {
+   "GND": "connector0pin",
+   "VCC": "connector1pin",
+   "OUT": "connector2pin"
+  }
+ },
+ "wokwi_hx711": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_hx711.svg",
+  "label": "hx711",
+  "wokwi_type": "wokwi-hx711",
+  "pins": {
+   "VCC": "connector0pin",
+   "DT": "connector1pin",
+   "SCK": "connector2pin",
+   "GND": "connector3pin"
+  }
+ },
+ "wokwi_ili9341": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_ili9341.svg",
+  "label": "ili9341",
+  "wokwi_type": "wokwi-ili9341",
+  "pins": {
+   "VCC": "connector0pin",
+   "GND": "connector1pin",
+   "CS": "connector2pin",
+   "RST": "connector3pin",
+   "D/C": "connector4pin",
+   "MOSI": "connector5pin",
+   "SCK": "connector6pin",
+   "LED": "connector7pin",
+   "MISO": "connector8pin"
+  }
+ },
+ "wokwi_ir_receiver": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_ir_receiver.svg",
+  "label": "ir-receiver",
+  "wokwi_type": "wokwi-ir-receiver",
+  "pins": {
+   "GND": "connector0pin",
+   "VCC": "connector1pin",
+   "DAT": "connector2pin"
+  }
+ },
+ "wokwi_microsd_card": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_microsd_card.svg",
+  "label": "microsd-card",
+  "wokwi_type": "wokwi-microsd-card",
+  "pins": {
+   "CD": "connector0pin",
+   "DO": "connector1pin",
+   "GND": "connector2pin",
+   "SCK": "connector3pin",
+   "VCC": "connector4pin",
+   "DI": "connector5pin",
+   "CS": "connector6pin"
+  }
+ },
+ "wokwi_mpu6050": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_mpu6050.svg",
+  "label": "mpu6050",
+  "wokwi_type": "wokwi-mpu6050",
+  "pins": {
+   "INT": "connector0pin",
+   "AD0": "connector1pin",
+   "XCL": "connector2pin",
+   "XDA": "connector3pin",
+   "SDA": "connector4pin",
+   "SCL": "connector5pin",
+   "GND": "connector6pin",
+   "VCC": "connector7pin"
+  }
+ },
+ "wokwi_nano_rp2040_connect": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_nano_rp2040_connect.svg",
+  "label": "nano-rp2040-connect",
+  "wokwi_type": "wokwi-nano-rp2040-connect",
+  "pins": {
+   "D12": "connector0pin",
+   "D11": "connector1pin",
+   "D10": "connector2pin",
+   "D9": "connector3pin",
+   "D8": "connector4pin",
+   "D7": "connector5pin",
+   "D6": "connector6pin",
+   "D5": "connector7pin",
+   "D4": "connector8pin",
+   "D3": "connector9pin",
+   "D2": "connector10pin",
+   "GND.1": "connector11pin",
+   "RESET": "connector12pin",
+   "RX": "connector13pin",
+   "TX": "connector14pin",
+   "D13": "connector15pin",
+   "3.3V": "connector16pin",
+   "AREF": "connector17pin",
+   "A0": "connector18pin",
+   "A1": "connector19pin",
+   "A2": "connector20pin",
+   "A3": "connector21pin",
+   "A4": "connector22pin",
+   "A5": "connector23pin",
+   "A6": "connector24pin",
+   "A7": "connector25pin",
+   "5V": "connector26pin",
+   "RESET.2": "connector27pin",
+   "GND.2": "connector28pin",
+   "VIN": "connector29pin"
+  }
+ },
+ "wokwi_neopixel": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_neopixel.svg",
+  "label": "neopixel",
+  "wokwi_type": "wokwi-neopixel",
+  "pins": {
+   "VDD": "connector0pin",
+   "DOUT": "connector1pin",
+   "VSS": "connector2pin",
+   "DIN": "connector3pin"
+  }
+ },
+ "wokwi_ntc_temperature_sensor": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_ntc_temperature_sensor.svg",
+  "label": "ntc-temperature-sensor",
+  "wokwi_type": "wokwi-ntc-temperature-sensor",
+  "pins": {
+   "GND": "connector0pin",
+   "VCC": "connector1pin",
+   "OUT": "connector2pin"
+  }
+ },
+ "wokwi_photoresistor_sensor": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_photoresistor_sensor.svg",
+  "label": "photoresistor-sensor",
+  "wokwi_type": "wokwi-photoresistor-sensor",
+  "pins": {
+   "VCC": "connector0pin",
+   "GND": "connector1pin",
+   "DO": "connector2pin",
+   "AO": "connector3pin"
+  }
+ },
+ "wokwi_pir_motion_sensor": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_pir_motion_sensor.svg",
+  "label": "pir-motion-sensor",
+  "wokwi_type": "wokwi-pir-motion-sensor",
+  "pins": {
+   "VCC": "connector0pin",
+   "OUT": "connector1pin",
+   "GND": "connector2pin"
+  }
+ },
+ "wokwi_potentiometer": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_potentiometer.svg",
+  "label": "potentiometer",
+  "wokwi_type": "wokwi-potentiometer",
+  "pins": {
+   "GND": "connector0pin",
+   "SIG": "connector1pin",
+   "VCC": "connector2pin"
+  }
+ },
+ "wokwi_pushbutton_6mm": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_pushbutton_6mm.svg",
+  "label": "pushbutton-6mm",
+  "wokwi_type": "wokwi-pushbutton-6mm",
+  "pins": {
+   "1.l": "connector0pin",
+   "2.l": "connector1pin",
+   "1.r": "connector2pin",
+   "2.r": "connector3pin"
+  }
+ },
+ "wokwi_pushbutton": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_pushbutton.svg",
+  "label": "pushbutton",
+  "wokwi_type": "wokwi-pushbutton",
+  "pins": {
+   "1.l": "connector0pin",
+   "2.l": "connector1pin",
+   "1.r": "connector2pin",
+   "2.r": "connector3pin"
+  }
+ },
+ "wokwi_rgb_led": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_rgb_led.svg",
+  "label": "rgb-led",
+  "wokwi_type": "wokwi-rgb-led",
+  "pins": {
+   "R": "connector0pin",
+   "COM": "connector1pin",
+   "G": "connector2pin",
+   "B": "connector3pin"
+  }
+ },
+ "wokwi_rotary_dialer": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_rotary_dialer.svg",
+  "label": "rotary-dialer",
+  "wokwi_type": "wokwi-rotary-dialer",
+  "pins": {
+   "GND": "connector0pin",
+   "DIAL": "connector1pin",
+   "PULSE": "connector2pin"
+  }
+ },
+ "wokwi_servo": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_servo.svg",
+  "label": "servo",
+  "wokwi_type": "wokwi-servo",
+  "pins": {
+   "GND": "connector0pin",
+   "V+": "connector1pin",
+   "PWM": "connector2pin"
+  }
+ },
+ "wokwi_slide_switch": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_slide_switch.svg",
+  "label": "slide-switch",
+  "wokwi_type": "wokwi-slide-switch",
+  "pins": {
+   "1": "connector0pin",
+   "2": "connector1pin",
+   "3": "connector2pin"
+  }
+ },
+ "wokwi_small_sound_sensor": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_small_sound_sensor.svg",
+  "label": "small-sound-sensor",
+  "wokwi_type": "wokwi-small-sound-sensor",
+  "pins": {
+   "AOUT": "connector0pin",
+   "GND": "connector1pin",
+   "VCC": "connector2pin",
+   "DOUT": "connector3pin"
+  }
+ },
+ "wokwi_ssd1306": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_ssd1306.svg",
+  "label": "ssd1306",
+  "wokwi_type": "wokwi-ssd1306",
+  "pins": {
+   "DATA": "connector0pin",
+   "CLK": "connector1pin",
+   "DC": "connector2pin",
+   "RST": "connector3pin",
+   "CS": "connector4pin",
+   "3V3": "connector5pin",
+   "VIN": "connector6pin",
+   "GND": "connector7pin"
+  }
+ },
+ "wokwi_tilt_switch": {
+  "fzp": "(generated from wokwi-elements)",
+  "svg": "wokwi_tilt_switch.svg",
+  "label": "tilt-switch",
+  "wokwi_type": "wokwi-tilt-switch",
+  "pins": {
+   "GND": "connector0pin",
+   "VCC": "connector1pin",
+   "OUT": "connector2pin"
+  }
  }
 }

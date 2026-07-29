@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-slide-switch. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="71" height="52" viewBox="-19.5 8.0 71.0 52.0">
+ <g id="breadboard">
+  <rect x="-15.5" y="12.0" width="63.0" height="44.0" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="16.0" y="34.0" font-family="monospace" font-size="9" fill="#9aa6bb" text-anchor="middle">slide-switch</text>
+  <rect id="connector0pin" x="4.3" y="31.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="13.8" y="31.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="23.3" y="31.8" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

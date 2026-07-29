@@ -4,10 +4,15 @@ Each Fritzing .fzp defines connectors; each connector's breadboardView <p> point
 element id (terminalId/svgId) inside the breadboard SVG = the pin location.
 CC-BY-SA parts (credit Fritzing).
 """
-import os, glob, xml.etree.ElementTree as ET
+import os, glob, sys, xml.etree.ElementTree as ET
 
-REPO = os.environ.get("FZ_REPO") or glob.glob(
-    os.path.expanduser("/tmp/gh-clones-*/fritzing-parts"))[0]
+_VENDORED = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         "..", "..", "vendor", "fritzing-parts")
+REPO = os.environ.get("FZ_REPO") or (
+    os.path.normpath(_VENDORED) if os.path.isdir(_VENDORED) else None)
+if not (REPO and os.path.isdir(REPO)):
+    sys.exit("fritzing.py: parts repo not found at %r — clone fritzing/fritzing-parts to "
+             "vendor/fritzing-parts or set FZ_REPO" % REPO)
 
 
 def _text(el, default=""):

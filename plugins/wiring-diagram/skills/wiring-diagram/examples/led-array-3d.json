@@ -1,0 +1,205 @@
+{
+ "title": "EXAMPLE A · LED array — 3× (resistor + LED) off 5V",
+ "units": "mm",
+ "defaults": {
+  "lead_len_mm": 5,
+  "wire_dia_mm": 0.5,
+  "bend_radius_mm": 2.0
+ },
+ "base": {
+  "plane": "XY",
+  "z_offset": 0
+ },
+ "parts": [
+  {
+   "id": "power",
+   "type": "power",
+   "pos": [
+    -32.8,
+    2.0,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "label": "5V in"
+  },
+  {
+   "id": "r1",
+   "type": "resistor",
+   "pos": [
+    -5.6,
+    6.0,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "label": "220Ω"
+  },
+  {
+   "id": "d1",
+   "type": "led",
+   "pos": [
+    -2.4,
+    -6.0,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "resistor",
+   "pos": [
+    12.0,
+    6.0,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "label": "220Ω"
+  },
+  {
+   "id": "d2",
+   "type": "led",
+   "pos": [
+    15.2,
+    -6.0,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "resistor",
+   "pos": [
+    29.6,
+    6.0,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "label": "220Ω"
+  },
+  {
+   "id": "d3",
+   "type": "led",
+   "pos": [
+    32.8,
+    -6.0,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "nets": [
+  {
+   "name": "gnd",
+   "color": "black",
+   "pins": [
+    [
+     "d1",
+     "cathode"
+    ],
+    [
+     "d2",
+     "cathode"
+    ],
+    [
+     "d3",
+     "cathode"
+    ],
+    [
+     "power",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "name": "n1",
+   "color": "orange",
+   "pins": [
+    [
+     "d1",
+     "anode"
+    ],
+    [
+     "r1",
+     "Pin 1"
+    ]
+   ]
+  },
+  {
+   "name": "n2",
+   "color": "orange",
+   "pins": [
+    [
+     "d2",
+     "anode"
+    ],
+    [
+     "r2",
+     "Pin 1"
+    ]
+   ]
+  },
+  {
+   "name": "n3",
+   "color": "orange",
+   "pins": [
+    [
+     "d3",
+     "anode"
+    ],
+    [
+     "r3",
+     "Pin 1"
+    ]
+   ]
+  },
+  {
+   "name": "v5",
+   "color": "red",
+   "pins": [
+    [
+     "power",
+     "5.0V"
+    ],
+    [
+     "r1",
+     "Pin 0"
+    ],
+    [
+     "r2",
+     "Pin 0"
+    ],
+    [
+     "r3",
+     "Pin 0"
+    ]
+   ]
+  }
+ ]
+}

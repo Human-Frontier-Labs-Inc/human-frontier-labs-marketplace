@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-authored 4-digit 7-segment display, bare 12-pin package (no driver chip).
+     Pin order matches the common 0.56" parts (5641AS common-cathode / 5642BS common-anode):
+     bottom row left->right = pins 1..6, top row left->right = pins 12..7.
+       1 E   2 D   3 DP  4 C   5 G   6 DIG4
+      12 DIG1 11 A 10 F   9 DIG2 8 DIG3 7 B
+     VERIFY against your own part number before wiring — pinouts differ between models. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1.10in" height="0.62in" viewBox="0 0 110 62">
+ <g id="breadboard">
+  <!-- body -->
+  <rect x="4" y="8" width="102" height="40" rx="1.5" fill="#1b1b1f"/>
+  <rect x="4" y="8" width="102" height="40" rx="1.5" fill="none" stroke="#3a3a42" stroke-width="0.6"/>
+
+  <!-- four digits: each a 7-segment glyph showing "8" faintly (off state) -->
+  <g fill="#2b2b33">
+   <g transform="translate(10,13)">
+    <rect x="3" y="0" width="12" height="2.6" rx="1"/><rect x="15" y="2" width="2.6" height="10" rx="1"/>
+    <rect x="15" y="14" width="2.6" height="10" rx="1"/><rect x="3" y="24" width="12" height="2.6" rx="1"/>
+    <rect x="1" y="14" width="2.6" height="10" rx="1"/><rect x="1" y="2" width="2.6" height="10" rx="1"/>
+    <rect x="3" y="12" width="12" height="2.6" rx="1"/>
+   </g>
+   <g transform="translate(34,13)">
+    <rect x="3" y="0" width="12" height="2.6" rx="1"/><rect x="15" y="2" width="2.6" height="10" rx="1"/>
+    <rect x="15" y="14" width="2.6" height="10" rx="1"/><rect x="3" y="24" width="12" height="2.6" rx="1"/>
+    <rect x="1" y="14" width="2.6" height="10" rx="1"/><rect x="1" y="2" width="2.6" height="10" rx="1"/>
+    <rect x="3" y="12" width="12" height="2.6" rx="1"/>
+   </g>
+   <g transform="translate(60,13)">
+    <rect x="3" y="0" width="12" height="2.6" rx="1"/><rect x="15" y="2" width="2.6" height="10" rx="1"/>
+    <rect x="15" y="14" width="2.6" height="10" rx="1"/><rect x="3" y="24" width="12" height="2.6" rx="1"/>
+    <rect x="1" y="14" width="2.6" height="10" rx="1"/><rect x="1" y="2" width="2.6" height="10" rx="1"/>
+    <rect x="3" y="12" width="12" height="2.6" rx="1"/>
+   </g>
+   <g transform="translate(84,13)">
+    <rect x="3" y="0" width="12" height="2.6" rx="1"/><rect x="15" y="2" width="2.6" height="10" rx="1"/>
+    <rect x="15" y="14" width="2.6" height="10" rx="1"/><rect x="3" y="24" width="12" height="2.6" rx="1"/>
+    <rect x="1" y="14" width="2.6" height="10" rx="1"/><rect x="1" y="2" width="2.6" height="10" rx="1"/>
+    <rect x="3" y="12" width="12" height="2.6" rx="1"/>
+   </g>
+  </g>
+  <!-- colon dots (decorative, between digits 2 and 3) -->
+  <circle cx="55" cy="22" r="1.5" fill="#2b2b33"/>
+  <circle cx="55" cy="34" r="1.5" fill="#2b2b33"/>
+
+  <!-- BOTTOM row pins 1..6 (left to right) -->
+  <g fill="#c9c9c9">
+   <rect id="connector0pin"  x="8"  y="48" width="2" height="8"/>
+   <rect id="connector1pin"  x="26" y="48" width="2" height="8"/>
+   <rect id="connector2pin"  x="44" y="48" width="2" height="8"/>
+   <rect id="connector3pin"  x="62" y="48" width="2" height="8"/>
+   <rect id="connector4pin"  x="80" y="48" width="2" height="8"/>
+   <rect id="connector5pin"  x="98" y="48" width="2" height="8"/>
+   <!-- TOP row pins 12..7 (left to right) -->
+   <rect id="connector11pin" x="8"  y="2" width="2" height="6"/>
+   <rect id="connector10pin" x="26" y="2" width="2" height="6"/>
+   <rect id="connector9pin"  x="44" y="2" width="2" height="6"/>
+   <rect id="connector8pin"  x="62" y="2" width="2" height="6"/>
+   <rect id="connector7pin"  x="80" y="2" width="2" height="6"/>
+   <rect id="connector6pin"  x="98" y="2" width="2" height="6"/>
+  </g>
+ </g>
+</svg>

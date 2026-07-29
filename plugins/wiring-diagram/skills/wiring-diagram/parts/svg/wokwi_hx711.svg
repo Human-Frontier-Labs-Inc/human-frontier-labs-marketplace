@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-hx711. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="80" viewBox="-19.0 0.5 60.0 80.5">
+ <g id="breadboard">
+  <rect x="-15.0" y="4.5" width="52.0" height="72.5" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="7.0" y="40.8" font-family="monospace" font-size="16" fill="#9aa6bb" text-anchor="middle">hx711</text>
+  <rect id="connector0pin" x="4.8" y="52.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="4.8" y="34.1" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="4.8" y="44.0" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="4.8" y="24.3" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

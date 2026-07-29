@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-rgb-led. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="79" height="62" viewBox="-17.5 18.0 79.2 62.0">
+ <g id="breadboard">
+  <rect x="-13.5" y="22.0" width="71.2" height="54.0" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="22.1" y="49.0" font-family="monospace" font-size="16" fill="#9aa6bb" text-anchor="middle">rgb-led</text>
+  <rect id="connector0pin" x="6.3" y="41.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="15.8" y="51.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="24.2" y="41.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="33.5" y="41.8" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-photoresistor-sensor. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="82" viewBox="146.0 -10.0 60.0 81.5">
+ <g id="breadboard">
+  <rect x="150.0" y="-6.0" width="52.0" height="73.5" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="172.0" y="30.8" font-family="monospace" font-size="9" fill="#9aa6bb" text-anchor="middle">photoresistor-sensor</text>
+  <rect id="connector0pin" x="169.8" y="13.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="169.8" y="23.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="169.8" y="33.6" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="169.8" y="43.3" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

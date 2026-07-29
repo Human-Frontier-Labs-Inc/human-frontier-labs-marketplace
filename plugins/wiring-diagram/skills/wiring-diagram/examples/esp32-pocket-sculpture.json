@@ -1,0 +1,37 @@
+{
+  "title": "ESP32-C3 SuperMini pocket sculpture (18650 + charger + 2.8in TFT + KY-040)",
+  "width": 1200, "height": 800, "routing": "ortho",
+  "components": [
+    { "type": "bus", "id": "v5",  "x1": 120, "x2": 1080, "y": 60,  "label": "5V",  "color": "red" },
+    { "type": "bus", "id": "3v3", "x1": 120, "x2": 1080, "y": 150, "label": "3V3", "color": "red" },
+    { "type": "bus", "id": "gnd", "x1": 120, "x2": 1080, "y": 740, "label": "GND", "color": "black" },
+    { "id": "bat1", "part": "cell18650", "x": 140, "y": 620, "label": "18650" },
+    { "id": "chg1", "part": "charger",   "x": 160, "y": 380, "label": "LiPo charger/boost" },
+    { "id": "esp1", "part": "esp32c3supermini", "x": 520, "y": 420, "label": "ESP32-C3 SuperMini" },
+    { "id": "lcd1", "part": "tft28",     "x": 980, "y": 360, "label": "2.8in ILI9341" },
+    { "id": "enc1", "part": "ky040",     "x": 560, "y": 660, "label": "KY-040" }
+  ],
+  "wires": [
+    { "from": ["chg1", "5V"],  "to": ["v5"],  "color": "red" },
+    { "from": ["chg1", "GND"], "to": ["gnd"], "color": "black" },
+    { "from": ["bat1", "+"],   "to": ["chg1", "BAT"], "color": "red" },
+    { "from": ["bat1", "-"],   "to": ["gnd"], "color": "black" },
+    { "from": ["esp1", "5V"],  "to": ["v5"],  "color": "red" },
+    { "from": ["esp1", "GND"], "to": ["gnd"], "color": "black" },
+    { "from": ["esp1", "3V3"], "to": ["3v3"], "color": "red" },
+    { "from": ["lcd1", "VIN"],  "to": ["3v3"], "color": "red" },
+    { "from": ["lcd1", "LITE"], "to": ["3v3"], "color": "red" },
+    { "from": ["lcd1", "GND"],  "to": ["gnd"], "color": "black" },
+    { "from": ["lcd1", "SCK"],  "to": ["esp1", "GP4"],  "color": "green" },
+    { "from": ["lcd1", "MOSI"], "to": ["esp1", "GP6"],  "color": "blue" },
+    { "from": ["lcd1", "MISO"], "to": ["esp1", "GP5"],  "color": "yellow" },
+    { "from": ["lcd1", "CS"],   "to": ["esp1", "GP7"],  "color": "orange" },
+    { "from": ["lcd1", "DC"],   "to": ["esp1", "GP10"], "color": "violet" },
+    { "from": ["lcd1", "RST"],  "to": ["esp1", "GP1"],  "color": "brown" },
+    { "from": ["enc1", "+"],    "to": ["3v3"], "color": "red" },
+    { "from": ["enc1", "GND"],  "to": ["gnd"], "color": "black" },
+    { "from": ["enc1", "CLK"],  "to": ["esp1", "GP0"], "color": "green" },
+    { "from": ["enc1", "DT"],   "to": ["esp1", "GP3"], "color": "blue" },
+    { "from": ["enc1", "SW"],   "to": ["esp1", "GP2"], "color": "orange" }
+  ]
+}

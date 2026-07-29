@@ -1,0 +1,232 @@
+{
+ "title": "EXAMPLE C · 555 astable — blink one LED",
+ "units": "mm",
+ "defaults": {
+  "lead_len_mm": 5,
+  "wire_dia_mm": 0.5,
+  "bend_radius_mm": 2.0
+ },
+ "base": {
+  "plane": "XY",
+  "z_offset": 0
+ },
+ "parts": [
+  {
+   "id": "power",
+   "type": "power",
+   "pos": [
+    -38.4,
+    5.2,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "label": "5V in"
+  },
+  {
+   "id": "u1",
+   "type": "ne555",
+   "pos": [
+    -4.8,
+    3.6,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "r1",
+   "type": "resistor",
+   "pos": [
+    -1.6,
+    15.6,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "label": "10k"
+  },
+  {
+   "id": "r2",
+   "type": "resistor",
+   "pos": [
+    -17.6,
+    13.2,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "label": "47k"
+  },
+  {
+   "id": "c1",
+   "type": "ecap",
+   "pos": [
+    6.4,
+    -15.6,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "label": "10µF"
+  },
+  {
+   "id": "rl",
+   "type": "resistor",
+   "pos": [
+    24.8,
+    -2.8,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "label": "330Ω"
+  },
+  {
+   "id": "d1",
+   "type": "led",
+   "pos": [
+    38.4,
+    -5.2,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "nets": [
+  {
+   "name": "gnd",
+   "color": "black",
+   "pins": [
+    [
+     "c1",
+     "-"
+    ],
+    [
+     "d1",
+     "cathode"
+    ],
+    [
+     "power",
+     "GND"
+    ],
+    [
+     "u1",
+     "Ground"
+    ]
+   ]
+  },
+  {
+   "name": "n1",
+   "color": "green",
+   "pins": [
+    [
+     "r1",
+     "Pin 1"
+    ],
+    [
+     "r2",
+     "Pin 0"
+    ],
+    [
+     "u1",
+     "Discharge"
+    ]
+   ]
+  },
+  {
+   "name": "n2",
+   "color": "green",
+   "pins": [
+    [
+     "c1",
+     "+"
+    ],
+    [
+     "r2",
+     "Pin 1"
+    ],
+    [
+     "u1",
+     "Threshold"
+    ],
+    [
+     "u1",
+     "Trigger"
+    ]
+   ]
+  },
+  {
+   "name": "n3",
+   "color": "blue",
+   "pins": [
+    [
+     "rl",
+     "Pin 0"
+    ],
+    [
+     "u1",
+     "Output"
+    ]
+   ]
+  },
+  {
+   "name": "n4",
+   "color": "orange",
+   "pins": [
+    [
+     "d1",
+     "anode"
+    ],
+    [
+     "rl",
+     "Pin 1"
+    ]
+   ]
+  },
+  {
+   "name": "v5",
+   "color": "red",
+   "pins": [
+    [
+     "power",
+     "5.0V"
+    ],
+    [
+     "r1",
+     "Pin 0"
+    ],
+    [
+     "u1",
+     "Reset"
+    ],
+    [
+     "u1",
+     "Vcc Supply Voltage"
+    ]
+   ]
+  }
+ ]
+}

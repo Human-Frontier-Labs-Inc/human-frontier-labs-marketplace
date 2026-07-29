@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-analog-joystick. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="52" viewBox="7.0 89.8 90.4 52.0">
+ <g id="breadboard">
+  <rect x="11.0" y="93.8" width="82.4" height="44.0" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="52.2" y="115.8" font-family="monospace" font-size="9" fill="#9aa6bb" text-anchor="middle">analog-joystick</text>
+  <rect id="connector0pin" x="30.8" y="113.6" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="40.4" y="113.6" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="50.0" y="113.6" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="59.6" y="113.6" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector4pin" x="69.2" y="113.6" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

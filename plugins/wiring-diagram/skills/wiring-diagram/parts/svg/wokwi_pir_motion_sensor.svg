@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-pir-motion-sensor. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="71" height="52" viewBox="10.2 66.0 71.5 52.0">
+ <g id="breadboard">
+  <rect x="14.2" y="70.0" width="63.5" height="44.0" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="45.9" y="92.0" font-family="monospace" font-size="9" fill="#9aa6bb" text-anchor="middle">pir-motion-sensor</text>
+  <rect id="connector0pin" x="34.0" y="89.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="43.7" y="89.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="53.4" y="89.8" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

@@ -51,3 +51,21 @@ renders. Use it, and file issues where the output or a missing part gets in your
   redistributed here under that license with attribution. See
   `skills/wiring-diagram/parts/CREDIT.txt` for per-part credits (incl. the ESP32-C3 SuperMini
   part by 'vanepp'). Any derivative of those SVGs remains CC-BY-SA 3.0.
+
+## v2.0.0 (2026-07-29)
+
+- **Anti-convergence router** — candidate wire paths are scored against every committed wire's
+  path; `gen.py score <spec>` makes routing quality a number (shadowed px + worst overlap), so
+  placement changes are measured, not eyeballed. Reference diagram: 17,787px → 179px.
+- **65-part catalog** (was 16), from three prioritized sources: real Fritzing `.fzp` parts,
+  auto-generation from the Wokwi element library's own `pinInfo`, hand-authored last resort
+  with mandatory provenance markers.
+- **`lint_parts.py`** — catalog integrity gate: aliased artwork, duplicate physical parts,
+  missing provenance, dead pin references, orphan SVGs. Every check encodes a defect that
+  actually shipped once.
+- **`torture.py`** — 21 adversarial cases defending a stated contract: never silently drop a
+  requested wire, fail loud on bad input, never traceback, never emit a corrupt PNG.
+- **Importers** — `importers/falstad.py` and `importers/wokwi.py` convert real CircuitJS /
+  Wokwi `diagram.json` files straight into renderable specs.
+- Part catalog gotcha notes travel with the parts (ESP32 strapping/input-only/DAC pins, KY-040
+  missing SW pullup) so pin-planning knowledge transfers to whoever uses the skill.

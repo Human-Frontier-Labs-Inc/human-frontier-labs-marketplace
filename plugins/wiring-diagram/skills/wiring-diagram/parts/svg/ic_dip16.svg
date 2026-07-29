@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-authored DIP-16 IC body, used for the 74HC595 shift register.
+     Pin 1 is bottom-left (notch end on the left), numbering runs counter-clockwise:
+     bottom row left->right = 1..8, top row right->left = 9..16. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0.90in" height="0.42in" viewBox="0 0 90 42">
+ <g id="breadboard">
+  <!-- legs -->
+  <g fill="#b8b8b8">
+   <rect id="connector0pin"  x="8"  y="32" width="3" height="8"/>
+   <rect id="connector1pin"  x="19" y="32" width="3" height="8"/>
+   <rect id="connector2pin"  x="30" y="32" width="3" height="8"/>
+   <rect id="connector3pin"  x="41" y="32" width="3" height="8"/>
+   <rect id="connector4pin"  x="52" y="32" width="3" height="8"/>
+   <rect id="connector5pin"  x="63" y="32" width="3" height="8"/>
+   <rect id="connector6pin"  x="74" y="32" width="3" height="8"/>
+   <rect id="connector7pin"  x="85" y="32" width="3" height="8"/>
+   <rect id="connector8pin"  x="85" y="2"  width="3" height="8"/>
+   <rect id="connector9pin"  x="74" y="2"  width="3" height="8"/>
+   <rect id="connector10pin" x="63" y="2"  width="3" height="8"/>
+   <rect id="connector11pin" x="52" y="2"  width="3" height="8"/>
+   <rect id="connector12pin" x="41" y="2"  width="3" height="8"/>
+   <rect id="connector13pin" x="30" y="2"  width="3" height="8"/>
+   <rect id="connector14pin" x="19" y="2"  width="3" height="8"/>
+   <rect id="connector15pin" x="8"  y="2"  width="3" height="8"/>
+  </g>
+  <!-- body -->
+  <rect x="4" y="9" width="86" height="24" rx="1.2" fill="#232323"/>
+  <rect x="4" y="9" width="86" height="24" rx="1.2" fill="none" stroke="#3d3d3d" stroke-width="0.6"/>
+  <!-- pin-1 notch (left edge) + pin-1 dot -->
+  <path d="M4 17 a4 4 0 0 0 0 8 z" fill="#0d0d0d"/>
+  <circle cx="11" cy="28" r="1.6" fill="#4a4a4a"/>
+  <!-- part marking -->
+  <text x="47" y="24" font-family="monospace" font-size="7.5" fill="#8a8a8a" text-anchor="middle">74HC595</text>
+ </g>
+</svg>

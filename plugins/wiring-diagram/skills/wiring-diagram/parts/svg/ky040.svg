@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-authored KY-040 rotary encoder module (Cylewet/generic breakout).
+     Metal encoder can with a knurled D-shaft on a small PCB, 5 pins in one row.
+     Pin order along the header, left to right: CLK  DT  SW  +  GND
+     The encoder is quadrature: CLK and DT are the two phases, SW is the shaft push-button.
+     The module carries 10k pullups on CLK and DT, but NOT on SW, so SW needs an internal
+     (or external) pullup on whatever pin it lands on. VERIFY against your own board. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0.79in" height="1.02in" viewBox="0 0 100 130">
+ <g id="breadboard">
+  <!-- PCB -->
+  <rect x="4" y="4" width="92" height="98" rx="3" fill="#1b4a63"/>
+  <rect x="4" y="4" width="92" height="98" rx="3" fill="none" stroke="#0d2c3d" stroke-width="1.2"/>
+  <!-- mounting holes -->
+  <circle cx="13" cy="13" r="3.4" fill="#0d2c3d"/><circle cx="13" cy="13" r="1.8" fill="#cdd3d6"/>
+  <circle cx="87" cy="13" r="3.4" fill="#0d2c3d"/><circle cx="87" cy="13" r="1.8" fill="#cdd3d6"/>
+
+  <!-- encoder can -->
+  <rect x="26" y="20" width="48" height="46" rx="2" fill="#b9bec4"/>
+  <rect x="26" y="20" width="48" height="46" rx="2" fill="none" stroke="#7d8489" stroke-width="1"/>
+  <!-- crimp tabs -->
+  <rect x="22" y="30" width="4" height="9" fill="#9aa1a7"/><rect x="74" y="30" width="4" height="9" fill="#9aa1a7"/>
+  <rect x="22" y="48" width="4" height="9" fill="#9aa1a7"/><rect x="74" y="48" width="4" height="9" fill="#9aa1a7"/>
+  <!-- shaft bushing + knurled D-shaft -->
+  <circle cx="50" cy="43" r="13" fill="#8f969c"/>
+  <circle cx="50" cy="43" r="9.5" fill="#2f3336"/>
+  <g stroke="#585e63" stroke-width="0.9">
+   <line x1="50" y1="33.5" x2="50" y2="52.5"/><line x1="40.5" y1="43" x2="59.5" y2="43"/>
+   <line x1="43.3" y1="36.3" x2="56.7" y2="49.7"/><line x1="43.3" y1="49.7" x2="56.7" y2="36.3"/>
+  </g>
+  <rect x="44" y="33.5" width="12" height="2.6" fill="#4a5054"/>
+
+  <text x="50" y="82" font-family="monospace" font-size="11" fill="#a8c4d2" text-anchor="middle">KY-040</text>
+
+  <!-- 5-pin header: CLK DT SW + GND -->
+  <g fill="#c9a227">
+   <rect id="connector0pin" x="11" y="102" width="6" height="16"/>
+   <rect id="connector1pin" x="29" y="102" width="6" height="16"/>
+   <rect id="connector2pin" x="47" y="102" width="6" height="16"/>
+   <rect id="connector3pin" x="65" y="102" width="6" height="16"/>
+   <rect id="connector4pin" x="83" y="102" width="6" height="16"/>
+  </g>
+  <g font-family="monospace" font-size="7" fill="#cfe0ea" text-anchor="middle">
+   <text x="14" y="99">CLK</text><text x="32" y="99">DT</text><text x="50" y="99">SW</text>
+   <text x="68" y="99">+</text><text x="86" y="99">GND</text>
+  </g>
+ </g>
+</svg>

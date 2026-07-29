@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-nano-rp2040-connect. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="186" height="118" viewBox="-5.9 -25.0 186.0 118.5">
+ <g id="breadboard">
+  <rect x="-1.9" y="-21.0" width="178.0" height="110.5" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="87.1" y="34.2" font-family="monospace" font-size="15" fill="#9aa6bb" text-anchor="middle">nano-rp2040-connect</text>
+  <rect id="connector0pin" x="17.9" y="-1.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="27.6" y="-1.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="37.1" y="-1.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="46.7" y="-1.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector4pin" x="56.3" y="-1.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector5pin" x="65.9" y="-1.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector6pin" x="75.5" y="-1.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector7pin" x="85.1" y="-1.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector8pin" x="94.7" y="-1.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector9pin" x="104.3" y="-1.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector10pin" x="113.9" y="-1.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector11pin" x="123.0" y="-1.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector12pin" x="133.1" y="-1.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector13pin" x="151.7" y="-1.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector14pin" x="142.3" y="-1.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector15pin" x="17.9" y="65.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector16pin" x="27.5" y="65.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector17pin" x="37.1" y="65.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector18pin" x="46.6" y="65.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector19pin" x="56.3" y="65.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector20pin" x="65.8" y="65.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector21pin" x="75.4" y="65.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector22pin" x="85.1" y="65.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector23pin" x="94.7" y="65.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector24pin" x="104.3" y="65.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector25pin" x="113.9" y="65.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector26pin" x="123.3" y="65.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector27pin" x="132.7" y="65.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector28pin" x="143.1" y="65.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector29pin" x="151.9" y="65.3" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

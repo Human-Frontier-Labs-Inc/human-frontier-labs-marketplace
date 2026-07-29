@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-ili9341. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="129" height="52" viewBox="22.3 261.2 128.8 52.0">
+ <g id="breadboard">
+  <rect x="26.3" y="265.2" width="120.8" height="44.0" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="86.7" y="287.2" font-family="monospace" font-size="16" fill="#9aa6bb" text-anchor="middle">ili9341</text>
+  <rect id="connector0pin" x="46.1" y="285.0" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="55.7" y="285.0" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="65.3" y="285.0" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="74.9" y="285.0" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector4pin" x="84.5" y="285.0" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector5pin" x="94.1" y="285.0" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector6pin" x="103.7" y="285.0" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector7pin" x="113.3" y="285.0" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector8pin" x="122.9" y="285.0" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

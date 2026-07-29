@@ -1,0 +1,42 @@
+{
+  "title": "2-transistor astable LED flasher (Bhoite-style)",
+  "width": 800, "height": 520, "routing": "ortho",
+  "components": [
+    { "type": "bus", "id": "v5",  "x1": 80, "x2": 720, "y": 60,  "label": "5V",  "color": "red" },
+    { "type": "bus", "id": "gnd", "x1": 80, "x2": 720, "y": 470, "label": "GND", "color": "black" },
+    { "id": "power", "part": "power", "x": 40,  "y": 260, "label": "5V in" },
+    { "id": "q1", "part": "npn", "x": 300, "y": 360 },
+    { "id": "q2", "part": "npn", "x": 500, "y": 360 },
+    { "id": "d1", "part": "led", "x": 300, "y": 210, "label": "LED red" },
+    { "id": "d2", "part": "led", "x": 500, "y": 210, "label": "LED red" },
+    { "id": "rc1", "part": "resistor", "x": 300, "y": 120, "label": "470" },
+    { "id": "rc2", "part": "resistor", "x": 500, "y": 120, "label": "470" },
+    { "id": "rb1", "part": "resistor", "x": 180, "y": 150, "label": "47k" },
+    { "id": "rb2", "part": "resistor", "x": 620, "y": 150, "label": "47k" },
+    { "id": "c1", "part": "ecap", "x": 360, "y": 300, "label": "10µF" },
+    { "id": "c2", "part": "ecap", "x": 440, "y": 300, "label": "10µF" }
+  ],
+  "wires": [
+    { "from": ["power", "5.0V"], "to": ["v5"],  "color": "red" },
+    { "from": ["power", "GND"],  "to": ["gnd"], "color": "black" },
+    { "from": ["q1", "E"], "to": ["gnd"], "color": "black" },
+    { "from": ["q2", "E"], "to": ["gnd"], "color": "black" },
+
+    { "from": ["rc1", "Pin 0"], "to": ["v5"], "color": "red" },
+    { "from": ["rc1", "Pin 1"], "to": ["d1", "anode"], "color": "orange" },
+    { "from": ["d1", "cathode"], "to": ["q1", "C"], "color": "orange" },
+    { "from": ["rc2", "Pin 0"], "to": ["v5"], "color": "red" },
+    { "from": ["rc2", "Pin 1"], "to": ["d2", "anode"], "color": "orange" },
+    { "from": ["d2", "cathode"], "to": ["q2", "C"], "color": "orange" },
+
+    { "from": ["rb1", "Pin 0"], "to": ["v5"], "color": "red" },
+    { "from": ["rb1", "Pin 1"], "to": ["q1", "B"], "color": "green" },
+    { "from": ["rb2", "Pin 0"], "to": ["v5"], "color": "red" },
+    { "from": ["rb2", "Pin 1"], "to": ["q2", "B"], "color": "green" },
+
+    { "from": ["c1", "+"], "to": ["q1", "C"], "color": "green" },
+    { "from": ["c1", "-"], "to": ["q2", "B"], "color": "green" },
+    { "from": ["c2", "+"], "to": ["q2", "C"], "color": "green" },
+    { "from": ["c2", "-"], "to": ["q1", "B"], "color": "green" }
+  ]
+}

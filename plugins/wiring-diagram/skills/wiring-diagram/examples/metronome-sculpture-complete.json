@@ -1,0 +1,1056 @@
+{
+  "title": "Metronome Sculpture \u2014 complete circuit on one sheet (direct-drive, no strapping pins)",
+  "width": 2500,
+  "height": 1650,
+  "routing": "ortho",
+  "components": [
+    {
+      "type": "bus",
+      "id": "v5",
+      "x1": 110,
+      "x2": 2400,
+      "y": 70,
+      "label": "5V 2A",
+      "color": "red"
+    },
+    {
+      "type": "bus",
+      "id": "gnd",
+      "x1": 110,
+      "x2": 2400,
+      "y": 1560,
+      "label": "GND",
+      "color": "black"
+    },
+    {
+      "id": "esp1",
+      "part": "esp32wroom32e",
+      "x": 1150,
+      "y": 300,
+      "w": 200
+    },
+    {
+      "id": "enc",
+      "part": "ky040",
+      "x": 880,
+      "y": 1080,
+      "w": 150,
+      "label": "turn=tempo  click=time sig"
+    },
+    {
+      "id": "disp",
+      "part": "seg7x1",
+      "x": 2010,
+      "y": 170,
+      "w": 190
+    },
+    {
+      "id": "rs1",
+      "part": "resistor",
+      "x": 150,
+      "y": 120,
+      "label": "47R 1W"
+    },
+    {
+      "id": "cob1",
+      "part": "cobfil",
+      "x": 360,
+      "y": 120,
+      "w": 200,
+      "label": "COB 1"
+    },
+    {
+      "id": "q1",
+      "part": "npn",
+      "x": 690,
+      "y": 80
+    },
+    {
+      "id": "rb1",
+      "part": "resistor",
+      "x": 940,
+      "y": 184,
+      "label": "1k"
+    },
+    {
+      "id": "rs2",
+      "part": "resistor",
+      "x": 150,
+      "y": 270,
+      "label": "47R 1W"
+    },
+    {
+      "id": "cob2",
+      "part": "cobfil",
+      "x": 360,
+      "y": 270,
+      "w": 200,
+      "label": "COB 2"
+    },
+    {
+      "id": "q2",
+      "part": "npn",
+      "x": 715,
+      "y": 230
+    },
+    {
+      "id": "rb2",
+      "part": "resistor",
+      "x": 955,
+      "y": 334,
+      "label": "1k"
+    },
+    {
+      "id": "rs3",
+      "part": "resistor",
+      "x": 150,
+      "y": 420,
+      "label": "47R 1W"
+    },
+    {
+      "id": "cob3",
+      "part": "cobfil",
+      "x": 360,
+      "y": 420,
+      "w": 200,
+      "label": "COB 3"
+    },
+    {
+      "id": "q3",
+      "part": "npn",
+      "x": 740,
+      "y": 380
+    },
+    {
+      "id": "rb3",
+      "part": "resistor",
+      "x": 970,
+      "y": 484,
+      "label": "1k"
+    },
+    {
+      "id": "rs4",
+      "part": "resistor",
+      "x": 150,
+      "y": 570,
+      "label": "47R 1W"
+    },
+    {
+      "id": "cob4",
+      "part": "cobfil",
+      "x": 360,
+      "y": 570,
+      "w": 200,
+      "label": "COB 4"
+    },
+    {
+      "id": "q4",
+      "part": "npn",
+      "x": 765,
+      "y": 530
+    },
+    {
+      "id": "rb4",
+      "part": "resistor",
+      "x": 985,
+      "y": 634,
+      "label": "1k"
+    },
+    {
+      "id": "rs5",
+      "part": "resistor",
+      "x": 150,
+      "y": 720,
+      "label": "47R 1W"
+    },
+    {
+      "id": "cob5",
+      "part": "cobfil",
+      "x": 360,
+      "y": 720,
+      "w": 200,
+      "label": "COB 5"
+    },
+    {
+      "id": "q5",
+      "part": "npn",
+      "x": 790,
+      "y": 680
+    },
+    {
+      "id": "rb5",
+      "part": "resistor",
+      "x": 1000,
+      "y": 784,
+      "label": "1k"
+    },
+    {
+      "id": "rs6",
+      "part": "resistor",
+      "x": 150,
+      "y": 870,
+      "label": "47R 1W"
+    },
+    {
+      "id": "cob6",
+      "part": "cobfil",
+      "x": 360,
+      "y": 870,
+      "w": 200,
+      "label": "COB 6"
+    },
+    {
+      "id": "q6",
+      "part": "npn",
+      "x": 815,
+      "y": 830
+    },
+    {
+      "id": "rb6",
+      "part": "resistor",
+      "x": 1015,
+      "y": 934,
+      "label": "1k"
+    },
+    {
+      "id": "c1",
+      "part": "ecap",
+      "x": 1140,
+      "y": 1130,
+      "label": "10uF"
+    },
+    {
+      "id": "vol",
+      "part": "pot",
+      "x": 1350,
+      "y": 1100,
+      "label": "10k volume"
+    },
+    {
+      "id": "u3",
+      "part": "lm386",
+      "x": 1580,
+      "y": 1130,
+      "label": "LM386 gain 20"
+    },
+    {
+      "id": "c3",
+      "part": "cerc",
+      "x": 1600,
+      "y": 1380,
+      "label": "0.1uF"
+    },
+    {
+      "id": "c2",
+      "part": "ecap",
+      "x": 1900,
+      "y": 1130,
+      "label": "220uF"
+    },
+    {
+      "id": "spk",
+      "part": "speaker",
+      "x": 2090,
+      "y": 1100,
+      "label": "3W 4ohm"
+    },
+    {
+      "id": "rA",
+      "part": "resistor",
+      "x": 1620,
+      "y": 150,
+      "label": "220R A"
+    },
+    {
+      "id": "rB",
+      "part": "resistor",
+      "x": 1620,
+      "y": 212,
+      "label": "220R B"
+    },
+    {
+      "id": "rC",
+      "part": "resistor",
+      "x": 1620,
+      "y": 274,
+      "label": "220R C"
+    },
+    {
+      "id": "rD",
+      "part": "resistor",
+      "x": 1620,
+      "y": 336,
+      "label": "220R D"
+    },
+    {
+      "id": "rE",
+      "part": "resistor",
+      "x": 1620,
+      "y": 398,
+      "label": "220R E"
+    },
+    {
+      "id": "rF",
+      "part": "resistor",
+      "x": 1620,
+      "y": 460,
+      "label": "220R F"
+    },
+    {
+      "id": "rG",
+      "part": "resistor",
+      "x": 1620,
+      "y": 522,
+      "label": "220R G"
+    }
+  ],
+  "wires": [
+    {
+      "from": [
+        "esp1",
+        "5V"
+      ],
+      "to": [
+        "v5"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "esp1",
+        "GND"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "enc",
+        "+"
+      ],
+      "to": [
+        "v5"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "enc",
+        "GND"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "enc",
+        "CLK"
+      ],
+      "to": [
+        "esp1",
+        "GPIO34"
+      ],
+      "color": "cyan"
+    },
+    {
+      "from": [
+        "enc",
+        "DT"
+      ],
+      "to": [
+        "esp1",
+        "GPIO35"
+      ],
+      "color": "pink"
+    },
+    {
+      "from": [
+        "enc",
+        "SW"
+      ],
+      "to": [
+        "esp1",
+        "GPIO27"
+      ],
+      "color": "purple"
+    },
+    {
+      "from": [
+        "v5"
+      ],
+      "to": [
+        "rs1",
+        "Pin 0"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "rs1",
+        "Pin 1"
+      ],
+      "to": [
+        "cob1",
+        "+"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "cob1",
+        "-"
+      ],
+      "to": [
+        "q1",
+        "C"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "q1",
+        "E"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "esp1",
+        "GPIO32"
+      ],
+      "to": [
+        "rb1",
+        "Pin 1"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "rb1",
+        "Pin 0"
+      ],
+      "to": [
+        "q1",
+        "B"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "v5"
+      ],
+      "to": [
+        "rs2",
+        "Pin 0"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "rs2",
+        "Pin 1"
+      ],
+      "to": [
+        "cob2",
+        "+"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "cob2",
+        "-"
+      ],
+      "to": [
+        "q2",
+        "C"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "q2",
+        "E"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "esp1",
+        "GPIO33"
+      ],
+      "to": [
+        "rb2",
+        "Pin 1"
+      ],
+      "color": "orange"
+    },
+    {
+      "from": [
+        "rb2",
+        "Pin 0"
+      ],
+      "to": [
+        "q2",
+        "B"
+      ],
+      "color": "orange"
+    },
+    {
+      "from": [
+        "v5"
+      ],
+      "to": [
+        "rs3",
+        "Pin 0"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "rs3",
+        "Pin 1"
+      ],
+      "to": [
+        "cob3",
+        "+"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "cob3",
+        "-"
+      ],
+      "to": [
+        "q3",
+        "C"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "q3",
+        "E"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "esp1",
+        "GPIO26"
+      ],
+      "to": [
+        "rb3",
+        "Pin 1"
+      ],
+      "color": "yellow"
+    },
+    {
+      "from": [
+        "rb3",
+        "Pin 0"
+      ],
+      "to": [
+        "q3",
+        "B"
+      ],
+      "color": "yellow"
+    },
+    {
+      "from": [
+        "v5"
+      ],
+      "to": [
+        "rs4",
+        "Pin 0"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "rs4",
+        "Pin 1"
+      ],
+      "to": [
+        "cob4",
+        "+"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "cob4",
+        "-"
+      ],
+      "to": [
+        "q4",
+        "C"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "q4",
+        "E"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "esp1",
+        "GPIO14"
+      ],
+      "to": [
+        "rb4",
+        "Pin 1"
+      ],
+      "color": "green"
+    },
+    {
+      "from": [
+        "rb4",
+        "Pin 0"
+      ],
+      "to": [
+        "q4",
+        "B"
+      ],
+      "color": "green"
+    },
+    {
+      "from": [
+        "v5"
+      ],
+      "to": [
+        "rs5",
+        "Pin 0"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "rs5",
+        "Pin 1"
+      ],
+      "to": [
+        "cob5",
+        "+"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "cob5",
+        "-"
+      ],
+      "to": [
+        "q5",
+        "C"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "q5",
+        "E"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "esp1",
+        "GPIO13"
+      ],
+      "to": [
+        "rb5",
+        "Pin 1"
+      ],
+      "color": "blue"
+    },
+    {
+      "from": [
+        "rb5",
+        "Pin 0"
+      ],
+      "to": [
+        "q5",
+        "B"
+      ],
+      "color": "blue"
+    },
+    {
+      "from": [
+        "v5"
+      ],
+      "to": [
+        "rs6",
+        "Pin 0"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "rs6",
+        "Pin 1"
+      ],
+      "to": [
+        "cob6",
+        "+"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "cob6",
+        "-"
+      ],
+      "to": [
+        "q6",
+        "C"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "q6",
+        "E"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "esp1",
+        "GPIO16"
+      ],
+      "to": [
+        "rb6",
+        "Pin 1"
+      ],
+      "color": "violet"
+    },
+    {
+      "from": [
+        "rb6",
+        "Pin 0"
+      ],
+      "to": [
+        "q6",
+        "B"
+      ],
+      "color": "violet"
+    },
+    {
+      "from": [
+        "esp1",
+        "GPIO25"
+      ],
+      "to": [
+        "c1",
+        "+"
+      ],
+      "color": "green"
+    },
+    {
+      "from": [
+        "c1",
+        "-"
+      ],
+      "to": [
+        "vol",
+        "leg1"
+      ],
+      "color": "green"
+    },
+    {
+      "from": [
+        "vol",
+        "leg2"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "vol",
+        "wiper"
+      ],
+      "to": [
+        "u3",
+        "+IN"
+      ],
+      "color": "cyan"
+    },
+    {
+      "from": [
+        "u3",
+        "-IN"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "u3",
+        "GND"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "u3",
+        "V+"
+      ],
+      "to": [
+        "v5"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "u3",
+        "BYP"
+      ],
+      "to": [
+        "c3",
+        "0"
+      ],
+      "color": "violet"
+    },
+    {
+      "from": [
+        "c3",
+        "1"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "u3",
+        "OUT"
+      ],
+      "to": [
+        "c2",
+        "+"
+      ],
+      "color": "orange"
+    },
+    {
+      "from": [
+        "c2",
+        "-"
+      ],
+      "to": [
+        "spk",
+        "pin1"
+      ],
+      "color": "orange"
+    },
+    {
+      "from": [
+        "spk",
+        "pin2"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    },
+    {
+      "from": [
+        "esp1",
+        "GPIO23"
+      ],
+      "to": [
+        "rA",
+        "Pin 0"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "rA",
+        "Pin 1"
+      ],
+      "to": [
+        "disp",
+        "A"
+      ],
+      "color": "red"
+    },
+    {
+      "from": [
+        "esp1",
+        "GPIO22"
+      ],
+      "to": [
+        "rB",
+        "Pin 0"
+      ],
+      "color": "orange"
+    },
+    {
+      "from": [
+        "rB",
+        "Pin 1"
+      ],
+      "to": [
+        "disp",
+        "B"
+      ],
+      "color": "orange"
+    },
+    {
+      "from": [
+        "esp1",
+        "GPIO21"
+      ],
+      "to": [
+        "rC",
+        "Pin 0"
+      ],
+      "color": "yellow"
+    },
+    {
+      "from": [
+        "rC",
+        "Pin 1"
+      ],
+      "to": [
+        "disp",
+        "C"
+      ],
+      "color": "yellow"
+    },
+    {
+      "from": [
+        "esp1",
+        "GPIO19"
+      ],
+      "to": [
+        "rD",
+        "Pin 0"
+      ],
+      "color": "green"
+    },
+    {
+      "from": [
+        "rD",
+        "Pin 1"
+      ],
+      "to": [
+        "disp",
+        "D"
+      ],
+      "color": "green"
+    },
+    {
+      "from": [
+        "esp1",
+        "GPIO18"
+      ],
+      "to": [
+        "rE",
+        "Pin 0"
+      ],
+      "color": "blue"
+    },
+    {
+      "from": [
+        "rE",
+        "Pin 1"
+      ],
+      "to": [
+        "disp",
+        "E"
+      ],
+      "color": "blue"
+    },
+    {
+      "from": [
+        "esp1",
+        "GPIO5"
+      ],
+      "to": [
+        "rF",
+        "Pin 0"
+      ],
+      "color": "violet"
+    },
+    {
+      "from": [
+        "rF",
+        "Pin 1"
+      ],
+      "to": [
+        "disp",
+        "F"
+      ],
+      "color": "violet"
+    },
+    {
+      "from": [
+        "esp1",
+        "GPIO17"
+      ],
+      "to": [
+        "rG",
+        "Pin 0"
+      ],
+      "color": "brown"
+    },
+    {
+      "from": [
+        "rG",
+        "Pin 1"
+      ],
+      "to": [
+        "disp",
+        "G"
+      ],
+      "color": "brown"
+    },
+    {
+      "from": [
+        "disp",
+        "COM"
+      ],
+      "to": [
+        "gnd"
+      ],
+      "color": "black"
+    }
+  ]
+}

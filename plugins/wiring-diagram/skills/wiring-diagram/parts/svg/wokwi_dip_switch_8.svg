@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-dip-switch-8. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="119" height="100" viewBox="-17.9 -23.0 119.2 100.3">
+ <g id="breadboard">
+  <rect x="-13.9" y="-19.0" width="111.2" height="92.3" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="41.7" y="27.1" font-family="monospace" font-size="15" fill="#9aa6bb" text-anchor="middle">dip-switch-8</text>
+  <rect id="connector0pin" x="5.9" y="49.1" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="15.5" y="49.1" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="25.1" y="49.1" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="34.7" y="49.1" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector4pin" x="44.3" y="49.1" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector5pin" x="53.9" y="49.1" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector6pin" x="63.5" y="49.1" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector7pin" x="73.1" y="49.1" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector8pin" x="73.1" y="0.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector9pin" x="63.5" y="0.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector10pin" x="53.9" y="0.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector11pin" x="44.3" y="0.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector12pin" x="34.7" y="0.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector13pin" x="25.1" y="0.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector14pin" x="15.5" y="0.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector15pin" x="5.9" y="0.8" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

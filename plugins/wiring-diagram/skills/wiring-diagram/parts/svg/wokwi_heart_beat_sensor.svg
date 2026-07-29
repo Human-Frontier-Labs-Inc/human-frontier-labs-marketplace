@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-heart-beat-sensor. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="72" viewBox="61.0 -8.2 60.0 71.7">
+ <g id="breadboard">
+  <rect x="65.0" y="-4.2" width="52.0" height="63.7" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="87.0" y="27.6" font-family="monospace" font-size="9" fill="#9aa6bb" text-anchor="middle">heart-beat-sensor</text>
+  <rect id="connector0pin" x="84.8" y="15.6" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="84.8" y="25.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="84.8" y="35.3" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-ssd1306. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="119" height="52" viewBox="10.5 -14.0 119.0 52.5">
+ <g id="breadboard">
+  <rect x="14.5" y="-10.0" width="111.0" height="44.5" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="70.0" y="12.2" font-family="monospace" font-size="16" fill="#9aa6bb" text-anchor="middle">ssd1306</text>
+  <rect id="connector0pin" x="34.3" y="10.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="43.3" y="10.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="52.3" y="10.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="62.3" y="10.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector4pin" x="72.3" y="10.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector5pin" x="81.3" y="10.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector6pin" x="91.3" y="10.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector7pin" x="101.3" y="9.8" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

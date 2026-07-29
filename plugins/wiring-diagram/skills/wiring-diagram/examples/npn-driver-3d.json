@@ -1,0 +1,165 @@
+{
+ "title": "EXAMPLE B · NPN LED driver — base resistor, collector load",
+ "units": "mm",
+ "defaults": {
+  "lead_len_mm": 5,
+  "wire_dia_mm": 0.5,
+  "bend_radius_mm": 2.0
+ },
+ "base": {
+  "plane": "XY",
+  "z_offset": 0
+ },
+ "parts": [
+  {
+   "id": "power",
+   "type": "power",
+   "pos": [
+    -22.4,
+    5.2,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "label": "5V in"
+  },
+  {
+   "id": "rc",
+   "type": "resistor",
+   "pos": [
+    19.2,
+    10.8,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "label": "330Ω"
+  },
+  {
+   "id": "led",
+   "type": "led",
+   "pos": [
+    22.4,
+    1.2,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "q1",
+   "type": "npn",
+   "pos": [
+    19.2,
+    -9.2,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "label": "2N2222"
+  },
+  {
+   "id": "rb",
+   "type": "resistor",
+   "pos": [
+    0.0,
+    -10.8,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "label": "1k base"
+  }
+ ],
+ "nets": [
+  {
+   "name": "gnd",
+   "color": "black",
+   "pins": [
+    [
+     "power",
+     "GND"
+    ],
+    [
+     "q1",
+     "E"
+    ]
+   ]
+  },
+  {
+   "name": "n1",
+   "color": "orange",
+   "pins": [
+    [
+     "led",
+     "anode"
+    ],
+    [
+     "rc",
+     "Pin 1"
+    ]
+   ]
+  },
+  {
+   "name": "n2",
+   "color": "brown",
+   "pins": [
+    [
+     "led",
+     "cathode"
+    ],
+    [
+     "q1",
+     "C"
+    ]
+   ]
+  },
+  {
+   "name": "n3",
+   "color": "violet",
+   "pins": [
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "rb",
+     "Pin 1"
+    ]
+   ]
+  },
+  {
+   "name": "v5",
+   "color": "red",
+   "pins": [
+    [
+     "power",
+     "5.0V"
+    ],
+    [
+     "rb",
+     "Pin 0"
+    ],
+    [
+     "rc",
+     "Pin 0"
+    ]
+   ]
+  }
+ ]
+}

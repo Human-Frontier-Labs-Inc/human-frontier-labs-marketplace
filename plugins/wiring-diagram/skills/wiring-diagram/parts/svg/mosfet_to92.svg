@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-authored TO-92 MOSFET body, 3 legs: G (left), D (middle), S (right). Mirrors the
+     npn (transistor_npn.svg) geometry so a breadboard pictorial reads at a glance. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0.22954in" height="0.3344583in" viewBox="0 0 16.527 24.081">
+ <g id="breadboard">
+  <!-- pin position markers (bottom row) -->
+  <rect id="connector0pin" x="0"     y="22.081" fill="none" width="2.16" height="1"/>
+  <rect id="connector1pin" x="7.181" y="22.081" fill="none" width="2.16" height="1"/>
+  <rect id="connector2pin" x="14.367" y="22.081" fill="none" width="2.16" height="1"/>
+  <!-- legs -->
+  <line id="connector0leg" stroke-linecap="round" x1="1.08"   y1="24.081" x2="1.08"   y2="31.259" stroke="#8C8C8C" fill="none" stroke-width="2.16"/>
+  <line id="connector1leg" stroke-linecap="round" x1="8.261" y1="24.081" x2="8.261" y2="31.259" stroke="#8C8C8C" fill="none" stroke-width="2.16"/>
+  <line id="connector2leg" stroke-linecap="round" x1="15.447" y1="24.081" x2="15.447" y2="31.259" stroke="#8C8C8C" fill="none" stroke-width="2.16"/>
+  <!-- TO-92 body (half-round top, flat-ish front) -->
+  <rect id="rect9553" x="1.615" y="4.659" fill="#1A1A1A" width="13.278" height="10.07"/>
+  <path id="path9561" fill="#141414" d="M8.255,0C4.587,0,1.615,2.086,1.615,4.661h13.278C14.893,2.086,11.923,0,8.255,0z"/>
+  <rect id="rect9563" x="2.621" y="7.112" width="11.276" height="10.07"/>
+  <!-- M label -->
+  <text x="8.25" y="13.6" fill="#dcdcdc" font-family="monospace" font-size="3.2" font-weight="700" text-anchor="middle">MOS</text>
+ </g>
+</svg>

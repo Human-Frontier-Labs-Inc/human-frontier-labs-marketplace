@@ -1,0 +1,22 @@
+{
+  "title": "Pico + ST7789 screen (voice-gadget core)",
+  "width": 1000, "height": 520, "routing": "ortho",
+  "components": [
+    { "type": "bus", "id": "3v3", "x1": 120, "x2": 880, "y": 60,  "label": "3V3", "color": "red" },
+    { "type": "bus", "id": "gnd", "x1": 120, "x2": 880, "y": 470, "label": "GND", "color": "black" },
+    { "id": "pico1", "part": "pico",   "x": 160, "y": 260, "label": "Pico" },
+    { "id": "lcd1",  "part": "st7789", "x": 820, "y": 260, "label": "ST7789 240x240" }
+  ],
+  "wires": [
+    { "from": ["pico1", "3V3"],  "to": ["3v3"], "color": "red" },
+    { "from": ["pico1", "GND1"], "to": ["gnd"], "color": "black" },
+    { "from": ["lcd1", "VIN"],   "to": ["3v3"], "color": "red" },
+    { "from": ["lcd1", "LITE"],  "to": ["3v3"], "color": "red" },
+    { "from": ["lcd1", "GND"],   "to": ["gnd"], "color": "black" },
+    { "from": ["lcd1", "SCK"],    "to": ["pico1", "GP18"], "color": "green" },
+    { "from": ["lcd1", "MOSI"],   "to": ["pico1", "GP19"], "color": "blue" },
+    { "from": ["lcd1", "TFT_CS"], "to": ["pico1", "GP17"], "color": "orange" },
+    { "from": ["lcd1", "DC"],     "to": ["pico1", "GP16"], "color": "violet" },
+    { "from": ["lcd1", "RST"],    "to": ["pico1", "GP20"], "color": "brown" }
+  ]
+}

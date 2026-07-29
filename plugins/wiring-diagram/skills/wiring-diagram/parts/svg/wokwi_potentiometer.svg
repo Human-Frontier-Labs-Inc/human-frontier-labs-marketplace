@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-potentiometer. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="52" viewBox="3.0 42.5 72.0 52.0">
+ <g id="breadboard">
+  <rect x="7.0" y="46.5" width="64.0" height="44.0" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="39.0" y="68.5" font-family="monospace" font-size="9" fill="#9aa6bb" text-anchor="middle">potentiometer</text>
+  <rect id="connector0pin" x="26.8" y="66.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="36.8" y="66.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="46.8" y="66.3" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

@@ -5,7 +5,8 @@ wires. Offline, headless. Board graphics: Fritzing parts library (CC-BY-SA 3.0).
 Spec: {width,height,title,routing, components:[{id,part,x,y,w?,rotate?,label?}],
        wires:[{from:[id,pin], to:[id,pin], color}], + bus components}
 """
-import json, sys, re, subprocess
+import html as _html
+import json, os, sys, re, subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -20,12 +21,14 @@ COLORS = {"red": "#e5484d", "black": "#222", "yellow": "#e8a733", "green": "#2f9
 # default on-canvas width per part (override with component "w"); keeps parts to scale.
 DEFAULT_W = {"ne555": 210, "resistor": 82, "led": 34, "ecap": 46, "npn": 40,
              "pot": 64, "power": 190, "lm386": 210, "speaker": 130, "piezo": 96, "cerc": 44,
-             "esp32c3": 150, "st7789": 200, "st7789ada": 215, "inmp441": 96, "button": 50}
+             "esp32c3": 150, "st7789": 200, "st7789ada": 215, "inmp441": 96, "button": 50,
+             "opamp": 120, "mosfet": 44, "inductor": 90, "seg7x4": 260, "hc595": 190}
 # short leg names auto-stamped on multi-pin parts (override per-component with "pinlabels").
 PIN_ALIAS = {"vcc supply voltage": "VCC", "voltage common collector": "VCC", "vcc": "VCC",
              "ground": "GND", "gnd": "GND", "discharge": "DIS", "threshold": "THR",
              "trigger": "TRIG", "output": "OUT", "reset": "RST", "control voltage": "CV",
-             "wiper": "WIP", "leg1": "L1", "leg2": "L2", "leg3": "L3"}
+             "wiper": "WIP", "leg1": "L1", "leg2": "L2", "leg3": "L3",
+             "in-": "IN-", "in+": "IN+", "out": "OUT", "v+": "V+", "v-": "V-"}
 GENERIC_PINS = {"pin 0", "pin 1", "pin 2", "+", "-", "anode", "cathode"}
 
 
@@ -89,9 +92,34 @@ def selftest():
     print("selftest ok")
 
 
+def score(spec_path):
+    """Render headless and report the CONVERGENCE SCORE: total px of wire that still runs
+    collinear-and-close to another wire (0 = every wire has its own track). Lets a layout be
+    graded objectively instead of by squinting at it.   usage: gen.py score <spec.json>"""
+    import tempfile
+    out = Path(tempfile.gettempdir()) / "_score.png"
+    os.environ["DIAGRAM_KEEP_HTML"] = "1"
+    sys.argv = ["gen.py", spec_path, str(out)]
+    main()
+    tmp = HERE / f"_score_{os.getpid()}.html"
+    # re-render the same HTML and dump the DOM to read the title the renderer computed
+    r = subprocess.run(["chromium", "--headless", "--disable-gpu", "--no-sandbox",
+                        "--virtual-time-budget=5000", "--dump-dom", f"file://{tmp}"],
+                       capture_output=True, text=True)
+    tmp.unlink(missing_ok=True)
+    m = re.search(r"conv=(\d+)\|worst=(\d+)\|segs=(\d+)", r.stdout or "")
+    if m:
+        print(f"convergence: {m.group(1)}px shadowed, worst single overlap {m.group(2)}px, "
+              f"{m.group(3)} segments")
+    else:
+        print("convergence: (score unavailable - the renderer did not report a title)")
+    return 0
+
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == "selftest":
         return selftest()
+    if len(sys.argv) > 2 and sys.argv[1] == "score":
+        return score(sys.argv[2])
     spec = json.load(open(sys.argv[1]))
     out = sys.argv[2] if len(sys.argv) > 2 else "diagram.png"
     W, H = spec.get("width", 1200), spec.get("height", 800)
@@ -101,9 +129,20 @@ def main():
             pass
         if c.get("type") == "bus":
             buses[c["id"]] = {"x1": c["x1"], "x2": c["x2"], "y": c["y"],
-                              "label": c.get("label", c["id"]),
+                              "label": _html.escape(str(c.get("label", c["id"]))),
                               "color": COLORS.get(c.get("color", "black"), c.get("color", "#222"))}
             continue
+        if "part" not in c:
+            sys.exit(f"SPEC ERROR: component {c.get('id','?')!r} has no 'part' "
+                     f"(a non-bus component must name a catalog part)")
+        if c["part"] not in INDEX:
+            # A bare KeyError traceback here told the author nothing. Name the bad part and
+            # offer the closest catalog entries -- a typo'd part is the most common spec error.
+            import difflib
+            near = difflib.get_close_matches(c["part"], INDEX.keys(), n=5, cutoff=0.3)
+            sys.exit(f"SPEC ERROR: unknown part {c['part']!r} (component {c.get('id','?')!r}).\n"
+                     f"  did you mean: {', '.join(near) if near else '(no close match)'}\n"
+                     f"  {len(INDEX)} parts available in parts/index.json")
         part = INDEX[c["part"]]
         if not part.get("svg"):
             sys.exit(f"SPEC ERROR: part {c['part']!r} (component {c['id']!r}) has no 'svg' in parts/index.json")
@@ -112,11 +151,17 @@ def main():
         # drop connectors with no resolved terminal id (fritzing.py yields None) so they don't
         # crash pfx+tid; a wire to such a pin is then caught by the validation pass below.
         pinmap[c["id"]] = {name: pfx + tid for name, tid in part["pins"].items() if tid}
-        w = c.get("w") or DEFAULT_W.get(c["part"], 90)
+        # Generated wokwi parts carry Wokwi's own tight pin spans (a servo's 3 pins cover
+        # ~19px), so at the generic 90px default the body text ends up buried under the pin
+        # labels. Give them room by default; a spec can still override with "w".
+        _dflt = 190 if c["part"].startswith("wokwi_") else 90
+        w = c.get("w") or DEFAULT_W.get(c["part"], _dflt)
         style = f"left:{c['x']}px;top:{c['y']}px;width:{w}px"
         if c.get("rotate"):
             style += f";transform:rotate({c['rotate']}deg)"
-        cap = (f'<div class="cap" data-for="{c["id"]}" data-pos="{c.get("labelpos","top")}">{c.get("label","")}</div>'
+        # ESCAPE: spec text is data, not markup. Unescaped it could inject arbitrary HTML into
+        # the render page (torture.py proved a <script> in a label/title can hang Chromium).
+        cap = (f'<div class="cap" data-for="{c["id"]}" data-pos="{c.get("labelpos","top")}">{_html.escape(str(c.get("label","")))}</div>'
                if c.get("label") else "")
         comps.append(f'<div class="fzpart" id="{c["id"]}" style="{style}">{svg}</div>{cap}')
 
@@ -153,16 +198,34 @@ def main():
         if lab:
             pinlabels[c["id"]] = lab
     html = (TEMPLATE.replace("__W__", str(W)).replace("__H__", str(H))
-            .replace("__TITLE__", spec.get("title", "")).replace("__ROUTING__", spec.get("routing", "ortho"))
+            .replace("__TITLE__", _html.escape(str(spec.get("title", "")))).replace("__ROUTING__", spec.get("routing", "ortho"))
             .replace("__COMPS__", "\n".join(comps)).replace("__PINMAP__", json.dumps(pinmap))
             .replace("__WIRES__", json.dumps(wires)).replace("__BUSES__", json.dumps(buses))
             .replace("__PINLABELS__", json.dumps(pinlabels)))
-    tmp = HERE / "_render.html"
+    # Unique per-invocation scratch file. This used to be a fixed "_render.html", which
+    # silently corrupted batch runs: several gen.py processes rendering in parallel each
+    # overwrote the same HTML, so Chromium screenshotted whichever circuit won the race
+    # and PNGs came out containing a DIFFERENT circuit than their filename claimed.
+    keep = bool(os.environ.get("DIAGRAM_KEEP_HTML"))
+    tmp = HERE / (f"_score_{os.getpid()}.html" if keep
+                  else f"_render_{os.getpid()}_{Path(out).stem}.html")
     tmp.write_text(html)
-    subprocess.run(["chromium", "--headless", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
-                    "--force-device-scale-factor=2", "--virtual-time-budget=5000",
-                    f"--window-size={W},{H}", f"--screenshot={out}", f"file://{tmp}"],
-                   check=False, capture_output=True)
+    try:
+        # HARD TIMEOUT. Without one, a pathological page hangs gen.py forever -- found by
+        # torture.py: a title containing <script>alert(1)</script> blocks headless Chromium
+        # on the modal and the render never returns, which would stall a whole batch build.
+        subprocess.run(["chromium", "--headless", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
+                        "--force-device-scale-factor=2", "--virtual-time-budget=5000",
+                        f"--window-size={W},{H}", f"--screenshot={out}", f"file://{tmp}"],
+                       check=False, capture_output=True, timeout=90)
+    except subprocess.TimeoutExpired:
+        sys.stderr.write(f"RENDER TIMEOUT after 90s ({out}) — the page never settled.\n")
+        if not keep:
+            tmp.unlink(missing_ok=True)
+        sys.exit(3)
+    finally:
+        if not keep:
+            tmp.unlink(missing_ok=True)
     print(f"rendered {out}  ({len(comps)} parts, {len(wires)} wires)")
 
 
@@ -247,39 +310,104 @@ function segHits(a,b){let n=0;const pad=4;
     if(Math.abs(a.x-b.x)<0.5){if(a.x>x1&&a.x<x2&&Math.min(a.y,b.y)<y2-1&&Math.max(a.y,b.y)>y1+1)n++;}
     else{if(a.y>y1&&a.y<y2&&Math.min(a.x,b.x)<x2-1&&Math.max(a.x,b.x)>x1+1)n++;}}
   return n;}
+// --- ANTI-CONVERGENCE ---------------------------------------------------------
+// A per-wire lane offset alone is not enough: each wire used to be routed in isolation,
+// so two wires could independently pick the same corridor and be drawn exactly on top of
+// each other (the "wires converge and you can't trace them" problem). Fix: remember every
+// segment already committed, and make running COLLINEAR-AND-OVERLAPPING with one expensive.
+// Wires are then pushed onto their own tracks by the cost function instead of by luck.
+let USED=[];
+const TRACK_TOL=9;      // two parallel runs closer than this read as one thick line
+// Overlap length shared by two segments that are parallel AND on ~the same track. Crossings
+// (perpendicular) are fine and cost nothing -- only co-running is confusing.
+function segOverlap(a,b,c,d){
+  const abV=Math.abs(a.x-b.x)<0.5, cdV=Math.abs(c.x-d.x)<0.5;
+  if(abV!==cdV) return 0;
+  if(abV){
+    if(Math.abs(a.x-c.x)>TRACK_TOL) return 0;
+    const lo=Math.max(Math.min(a.y,b.y),Math.min(c.y,d.y));
+    const hi=Math.min(Math.max(a.y,b.y),Math.max(c.y,d.y));
+    return Math.max(0,hi-lo);
+  }
+  if(Math.abs(a.y-c.y)>TRACK_TOL) return 0;
+  const lo=Math.max(Math.min(a.x,b.x),Math.min(c.x,d.x));
+  const hi=Math.min(Math.max(a.x,b.x),Math.max(c.x,d.x));
+  return Math.max(0,hi-lo);
+}
+function overlapLen(pts){let o=0;
+  for(let i=0;i<pts.length-1;i++) for(const u of USED) o+=segOverlap(pts[i],pts[i+1],u.a,u.b);
+  return o;}
+function commitPath(pts){for(let i=0;i<pts.length-1;i++) USED.push({a:pts[i],b:pts[i+1]});}
+
 function cost(pts){let h=0,l=0;for(let i=0;i<pts.length-1;i++){h+=segHits(pts[i],pts[i+1]);
     l+=Math.abs(pts[i].x-pts[i+1].x)+Math.abs(pts[i].y-pts[i+1].y);}
-  return h*100000+l+pts.length*40;}
+  // weight: crossing a PART is still far worse than shadowing another wire, but shadowing
+  // now outranks simple path length, so a longer clean route beats a short buried one.
+  return h*100000+overlapLen(pts)*55+l+pts.length*40;}
 function bounds(){let L=1e9,R=-1e9,T=1e9,B=-1e9;for(const b of BOXES){
     L=Math.min(L,b.x);R=Math.max(R,b.x+b.w);T=Math.min(T,b.y);B=Math.max(B,b.y+b.h);}return{L,R,T,B};}
-function route(p1,d1,p2,d2,i){const L=22, lane=((i%11)-5)*4;   // per-wire lane so parallel runs don't overlap (11 lanes)
-  const s1={x:p1.x+d1.x*L,y:p1.y+d1.y*L}, s2={x:p2.x+d2.x*L,y:p2.y+d2.y*L};
+// Per-wire lane so parallel runs don't sit on top of each other. Two things matter here:
+//   * SPACING must exceed the stroke width (3.4) by a clear margin or "separate" lanes still
+//     visually merge into one thick line you can't trace. 4px was too tight; 11 reads cleanly.
+//   * The lane index is STAGGERED, not sequential: consecutive wires in a spec usually run the
+//     same corridor (all 8 segment lines, all 4 digit lines), so lane=i%N would place them in
+//     adjacent lanes and they'd still look like one bundle. Stepping by a number coprime with
+//     the lane count scatters neighbours to opposite sides of the channel.
+// Every lane is OFFERED to every wire and the cost function decides -- rather than each wire
+// being assigned one lane up front and having to live in it. Combined with the overlap
+// penalty above, wire N is actively steered onto a track wires 1..N-1 left free.
+function route(p1,d1,p2,d2,i){
+  const LANES=15, SPACING=11;
+  // STAGGERED FAN-OUT. Every wire used to leave its pin with the same 22px stub, so all the
+  // wires off one IC turned at the identical distance and their runs piled into the same
+  // band right at the chip -- the densest, least-readable part of the picture. Giving each
+  // wire a different break-out distance makes the turns cascade instead of stack, which is
+  // exactly the fan-out trick a real schematic uses to escape a dense package.
+  const L1=22+((i*7)%9)*9, L2=22+((i*5)%9)*9;
+  const s1={x:p1.x+d1.x*L1,y:p1.y+d1.y*L1}, s2={x:p2.x+d2.x*L2,y:p2.y+d2.y*L2};
   const v1=Math.abs(d1.x)<0.5, v2=Math.abs(d2.x)<0.5, bb=bounds(), cand=[];
-  if(v1&&v2){                       // both exit vertically: horizontal trunk, or route around a side
-    const ys=[(s1.y+s2.y)/2+lane, Math.min(s1.y,s2.y)-30+lane, Math.max(s1.y,s2.y)+30+lane];
-    for(const b of BOXES){ys.push(b.y-10+lane,b.y+b.h+10+lane);}
-    for(const Y of ys) cand.push([p1,s1,{x:s1.x,y:Y},{x:s2.x,y:Y},s2,p2]);
-    const xs=[bb.L-30+lane,bb.R+30+lane]; for(const b of BOXES){xs.push(b.x-10+lane,b.x+b.w+10+lane);}
-    for(const X of xs) cand.push([p1,s1,{x:X,y:s1.y},{x:X,y:s2.y},s2,p2]);
-  }else if(!v1&&!v2){               // both exit horizontally: vertical trunk, or route over/under
-    const xs=[(s1.x+s2.x)/2+lane, Math.min(s1.x,s2.x)-30+lane, Math.max(s1.x,s2.x)+30+lane];
-    for(const b of BOXES){xs.push(b.x-10+lane,b.x+b.w+10+lane);}
-    for(const X of xs) cand.push([p1,s1,{x:X,y:s1.y},{x:X,y:s2.y},s2,p2]);
-    const ys=[bb.T-30+lane,bb.B+30+lane]; for(const b of BOXES){ys.push(b.y-10+lane,b.y+b.h+10+lane);}
-    for(const Y of ys) cand.push([p1,s1,{x:s1.x,y:Y},{x:s2.x,y:Y},s2,p2]);
-  }else{                            // mixed: L-elbow (two corners) or a mid-channel detour
-    cand.push([p1,s1,{x:s1.x,y:s2.y},s2,p2],[p1,s1,{x:s2.x,y:s1.y},s2,p2]);
-    const mx=(s1.x+s2.x)/2+lane,my=(s1.y+s2.y)/2+lane;
-    cand.push([p1,s1,{x:mx,y:s1.y},{x:mx,y:s2.y},s2,p2],[p1,s1,{x:s1.x,y:my},{x:s2.x,y:my},s2,p2]);
+  const lanes=[];
+  for(let k=0;k<LANES;k++) lanes.push((k-((LANES-1)/2))*SPACING);
+  for(const lane of lanes){
+    if(v1&&v2){                     // both exit vertically: horizontal trunk, or route around a side
+      const ys=[(s1.y+s2.y)/2+lane, Math.min(s1.y,s2.y)-30+lane, Math.max(s1.y,s2.y)+30+lane];
+      for(const b of BOXES){ys.push(b.y-10+lane,b.y+b.h+10+lane);}
+      for(const Y of ys) cand.push([p1,s1,{x:s1.x,y:Y},{x:s2.x,y:Y},s2,p2]);
+      const xs=[bb.L-30+lane,bb.R+30+lane]; for(const b of BOXES){xs.push(b.x-10+lane,b.x+b.w+10+lane);}
+      for(const X of xs) cand.push([p1,s1,{x:X,y:s1.y},{x:X,y:s2.y},s2,p2]);
+    }else if(!v1&&!v2){             // both exit horizontally: vertical trunk, or route over/under
+      const xs=[(s1.x+s2.x)/2+lane, Math.min(s1.x,s2.x)-30+lane, Math.max(s1.x,s2.x)+30+lane];
+      for(const b of BOXES){xs.push(b.x-10+lane,b.x+b.w+10+lane);}
+      for(const X of xs) cand.push([p1,s1,{x:X,y:s1.y},{x:X,y:s2.y},s2,p2]);
+      const ys=[bb.T-30+lane,bb.B+30+lane]; for(const b of BOXES){ys.push(b.y-10+lane,b.y+b.h+10+lane);}
+      for(const Y of ys) cand.push([p1,s1,{x:s1.x,y:Y},{x:s2.x,y:Y},s2,p2]);
+    }else{                          // mixed: L-elbow (two corners) or a mid-channel detour
+      const mx=(s1.x+s2.x)/2+lane,my=(s1.y+s2.y)/2+lane;
+      cand.push([p1,s1,{x:mx,y:s1.y},{x:mx,y:s2.y},s2,p2],[p1,s1,{x:s1.x,y:my},{x:s2.x,y:my},s2,p2]);
+    }
   }
+  if(!v1!==!v2) cand.push([p1,s1,{x:s1.x,y:s2.y},s2,p2],[p1,s1,{x:s2.x,y:s1.y},s2,p2]);  // plain elbows
   let best=cand[0],bc=Infinity;
   for(const c of cand){const k=cost(c);if(k<bc){bc=k;best=c;}}
   const clean=best.filter((p,i)=>i===0||p.x!==best[i-1].x||p.y!==best[i-1].y);
+  commitPath(clean);               // claim these tracks so later wires route around them
   return roundedPath(clean,7);}
+// Post-pass CONVERGENCE TEST: total length of wire that still runs collinear-and-close to
+// another wire. Reported to the console so a render can be graded objectively instead of
+// by eyeballing it. 0 = every wire has its own track.
+function convergenceScore(){
+  let worst=0,total=0;
+  for(let i=0;i<USED.length;i++) for(let j=i+1;j<USED.length;j++){
+    const o=segOverlap(USED[i].a,USED[i].b,USED[j].a,USED[j].b);
+    if(o>0){total+=o; if(o>worst)worst=o;}
+  }
+  return {total:Math.round(total), worst:Math.round(worst), segs:USED.length};
+}
 function busTap(b,pin){const lo=Math.min(b.x1,b.x2),hi=Math.max(b.x1,b.x2);const bx=Math.max(lo,Math.min(hi,pin.x));
   return {x:bx,y:b.y,d:{x:0,y:pin.y<b.y?-1:1}};}
 function draw(){
   const svg=document.getElementById('wires'), n=WIRES.length;
+  USED=[];                       // fresh occupancy map per render
   collectBoxes();
   autoAssignSymmetric();
   for(const id in BUSES){const b=BUSES[id];
@@ -312,8 +440,10 @@ function draw(){
       const p=pinPos(id,name); if(!p)continue; const d=exitDir(p.el,p);
       const lab=document.createElement('div');lab.className='pinlab';lab.textContent=PINLABELS[id][name];
       stage.appendChild(lab);
-      lab.style.left=(p.x+d.x*12)+'px';lab.style.top=(p.y+d.y*12)+'px';
-      const tx=d.x<0?-100:d.x>0?0:-50,ty=d.y<0?-100:d.y>0?0:-50;
+      // Sit the label ON the component, just INSIDE the pin (opposite the wire's exit
+      // direction) so it never lands on top of the wire leaving that pin.
+      lab.style.left=(p.x - d.x*3)+'px';lab.style.top=(p.y - d.y*3)+'px';
+      const tx=d.x<0?0:d.x>0?-100:-50, ty=d.y<0?0:d.y>0?-100:-50;
       lab.style.transform=`translate(${tx}%,${ty}%)`;
     }
   });
@@ -326,7 +456,8 @@ function draw(){
     else if(pos==='right'){L=cx+W+8;T=cy+Hh/2-ch/2;}
     else {L=cx+W/2-cw/2;T=cy-ch-6;}
     cap.style.left=L+'px';cap.style.top=T+'px';});
-  document.title='READY';
+  const cs=convergenceScore();
+  document.title='READY|conv='+cs.total+'|worst='+cs.worst+'|segs='+cs.segs;
 }
 window.addEventListener('load',()=>setTimeout(draw,200));
 </script></body></html>

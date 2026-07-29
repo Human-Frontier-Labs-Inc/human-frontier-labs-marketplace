@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-flame-sensor. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="81" viewBox="173.0 -11.4 60.0 81.1">
+ <g id="breadboard">
+  <rect x="177.0" y="-7.4" width="52.0" height="73.1" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="199.0" y="29.2" font-family="monospace" font-size="9" fill="#9aa6bb" text-anchor="middle">flame-sensor</text>
+  <rect id="connector0pin" x="196.8" y="12.4" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="196.8" y="22.1" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="196.8" y="31.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="196.8" y="41.5" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

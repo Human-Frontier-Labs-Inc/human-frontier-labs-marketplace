@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5.0in" height="11.5in" viewBox="0 0 200 460">
+<rect x="22" y="8" width="156" height="444" rx="5" fill="#0a3d1f" stroke="#04220f" stroke-width="1.4"/>
+<text x="100.0" y="30" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#d7d7c8">ESP32-WROOM-32E</text>
+<text x="100.0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#9fae9f">DevKitC  38-pin</text>
+<rect x="62.0" y="52" width="76" height="60" rx="3" fill="#8a8f94" stroke="#585c60" stroke-width="1"/>
+<text x="100.0" y="86" text-anchor="middle" font-family="monospace" font-size="6.2" fill="#2b2e30">WROOM-32E</text>
+<rect x="88.0" y="446" width="24" height="14" rx="2" fill="#c8c8c8" stroke="#555" stroke-width="1"/>
+<text x="100.0" y="470" text-anchor="middle" font-family="monospace" font-size="6" fill="#9fae9f">USB</text>
+<rect x="10.00" y="23.00" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="25.00" y="21.40" width="15.25" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="25.00" y="28.20" text-anchor="start" font-family="monospace" font-size="6.4" fill="#33475b">3V3</text>
+<rect x="10.00" y="45.67" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="25.00" y="44.07" width="11.70" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="25.00" y="50.87" text-anchor="start" font-family="monospace" font-size="6.4" fill="#33475b">EN</text>
+<rect x="10.00" y="68.33" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="25.00" y="66.73" width="22.35" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="25.00" y="73.53" text-anchor="start" font-family="monospace" font-size="6.4" fill="#33475b">VP/36</text>
+<rect x="10.00" y="91.00" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="25.00" y="89.40" width="22.35" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="25.00" y="96.20" text-anchor="start" font-family="monospace" font-size="6.4" fill="#33475b">VN/39</text>
+<rect x="10.00" y="113.67" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="25.00" y="112.07" width="18.80" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="25.00" y="118.87" text-anchor="start" font-family="monospace" font-size="6.4" fill="#33475b">IO34</text>
+<rect x="10.00" y="136.33" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="25.00" y="134.73" width="18.80" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="25.00" y="141.53" text-anchor="start" font-family="monospace" font-size="6.4" fill="#33475b">IO35</text>
+<rect x="10.00" y="159.00" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="25.00" y="157.40" width="18.80" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="25.00" y="164.20" text-anchor="start" font-family="monospace" font-size="6.4" fill="#33475b">IO32</text>
+<rect x="10.00" y="181.67" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="25.00" y="180.07" width="18.80" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="25.00" y="186.87" text-anchor="start" font-family="monospace" font-size="6.4" fill="#33475b">IO33</text>
+<rect x="10.00" y="204.33" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect id="gpio25" x="10.00" y="204.33" width="12" height="6" fill="none"/>
+<rect x="10.00" y="227.00" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect id="gpio26" x="10.00" y="227.00" width="12" height="6" fill="none"/>
+<rect x="10.00" y="249.67" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect id="gpio27" x="10.00" y="249.67" width="12" height="6" fill="none"/>
+<rect x="10.00" y="272.33" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect id="gpio14" x="10.00" y="272.33" width="12" height="6" fill="none"/>
+<rect x="10.00" y="295.00" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect id="gpio12" x="10.00" y="295.00" width="12" height="6" fill="none"/>
+<rect x="10.00" y="317.67" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="25.00" y="316.07" width="15.25" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="25.00" y="322.87" text-anchor="start" font-family="monospace" font-size="6.4" fill="#33475b">GND</text>
+<rect x="10.00" y="340.33" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect id="gpio13" x="10.00" y="340.33" width="12" height="6" fill="none"/>
+<rect x="10.00" y="363.00" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="25.00" y="361.40" width="22.35" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="25.00" y="368.20" text-anchor="start" font-family="monospace" font-size="6.4" fill="#33475b">SD2/9</text>
+<rect x="10.00" y="385.67" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="25.00" y="384.07" width="25.90" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="25.00" y="390.87" text-anchor="start" font-family="monospace" font-size="6.4" fill="#33475b">SD3/10</text>
+<rect x="10.00" y="408.33" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="25.00" y="406.73" width="25.90" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="25.00" y="413.53" text-anchor="start" font-family="monospace" font-size="6.4" fill="#33475b">CMD/11</text>
+<rect x="10.00" y="431.00" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect id="v5" x="10.00" y="431.00" width="12" height="6" fill="none"/>
+<rect x="178.00" y="23.00" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect id="gnd" x="178.00" y="23.00" width="12" height="6" fill="none"/>
+<rect x="178.00" y="45.67" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect id="gpio23" x="178.00" y="45.67" width="12" height="6" fill="none"/>
+<rect x="178.00" y="68.33" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="156.20" y="66.73" width="18.80" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="175.00" y="73.53" text-anchor="end" font-family="monospace" font-size="6.4" fill="#33475b">IO22</text>
+<rect x="178.00" y="91.00" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="152.65" y="89.40" width="22.35" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="175.00" y="96.20" text-anchor="end" font-family="monospace" font-size="6.4" fill="#33475b">TX0/1</text>
+<rect x="178.00" y="113.67" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="152.65" y="112.07" width="22.35" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="175.00" y="118.87" text-anchor="end" font-family="monospace" font-size="6.4" fill="#33475b">RX0/3</text>
+<rect x="178.00" y="136.33" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="156.20" y="134.73" width="18.80" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="175.00" y="141.53" text-anchor="end" font-family="monospace" font-size="6.4" fill="#33475b">IO21</text>
+<rect x="178.00" y="159.00" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="159.75" y="157.40" width="15.25" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="175.00" y="164.20" text-anchor="end" font-family="monospace" font-size="6.4" fill="#33475b">GND</text>
+<rect x="178.00" y="181.67" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect id="gpio19" x="178.00" y="181.67" width="12" height="6" fill="none"/>
+<rect x="178.00" y="204.33" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="156.20" y="202.73" width="18.80" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="175.00" y="209.53" text-anchor="end" font-family="monospace" font-size="6.4" fill="#33475b">IO18</text>
+<rect x="178.00" y="227.00" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect id="gpio5" x="178.00" y="227.00" width="12" height="6" fill="none"/>
+<rect x="178.00" y="249.67" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect id="gpio17" x="178.00" y="249.67" width="12" height="6" fill="none"/>
+<rect x="178.00" y="272.33" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect id="gpio16" x="178.00" y="272.33" width="12" height="6" fill="none"/>
+<rect x="178.00" y="295.00" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect id="gpio4" x="178.00" y="295.00" width="12" height="6" fill="none"/>
+<rect x="178.00" y="317.67" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="159.75" y="316.07" width="15.25" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="175.00" y="322.87" text-anchor="end" font-family="monospace" font-size="6.4" fill="#33475b">IO0</text>
+<rect x="178.00" y="340.33" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="159.75" y="338.73" width="15.25" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="175.00" y="345.53" text-anchor="end" font-family="monospace" font-size="6.4" fill="#33475b">IO2</text>
+<rect x="178.00" y="363.00" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect id="gpio15" x="178.00" y="363.00" width="12" height="6" fill="none"/>
+<rect x="178.00" y="385.67" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="152.65" y="384.07" width="22.35" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="175.00" y="390.87" text-anchor="end" font-family="monospace" font-size="6.4" fill="#33475b">SD1/8</text>
+<rect x="178.00" y="408.33" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="152.65" y="406.73" width="22.35" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="175.00" y="413.53" text-anchor="end" font-family="monospace" font-size="6.4" fill="#33475b">SD0/7</text>
+<rect x="178.00" y="431.00" width="12" height="6" fill="#c9b98a" stroke="#7a6a3f" stroke-width="0.6"/>
+<rect x="152.65" y="429.40" width="22.35" height="9.2" rx="1.4" fill="#f7f4ec" stroke="#b9b0a0" stroke-width="0.5"/>
+<text x="175.00" y="436.20" text-anchor="end" font-family="monospace" font-size="6.4" fill="#33475b">CLK/6</text>
+<rect id="v3v3" x="10.00" y="23.00" width="12" height="6" fill="none"/>
+<rect id="gpio36" x="10.00" y="68.33" width="12" height="6" fill="none"/>
+<rect id="gpio39" x="10.00" y="91.00" width="12" height="6" fill="none"/>
+<rect id="gpio34" x="10.00" y="113.67" width="12" height="6" fill="none"/>
+<rect id="gpio35" x="10.00" y="136.33" width="12" height="6" fill="none"/>
+<rect id="gpio32" x="10.00" y="159.00" width="12" height="6" fill="none"/>
+<rect id="gpio33" x="10.00" y="181.67" width="12" height="6" fill="none"/>
+<rect id="gnd2" x="10.00" y="317.67" width="12" height="6" fill="none"/>
+<rect id="gpio22" x="178.00" y="68.33" width="12" height="6" fill="none"/>
+<rect id="gpio21" x="178.00" y="136.33" width="12" height="6" fill="none"/>
+<rect id="gnd3" x="178.00" y="159.00" width="12" height="6" fill="none"/>
+<rect id="gpio18" x="178.00" y="204.33" width="12" height="6" fill="none"/>
+<rect id="gpio0" x="178.00" y="317.67" width="12" height="6" fill="none"/>
+<rect id="gpio2" x="178.00" y="340.33" width="12" height="6" fill="none"/>
+<text x="172.00" y="368.20" text-anchor="end" font-family="monospace" font-size="7" fill="#c8c8b8">IO15</text>
+</svg>

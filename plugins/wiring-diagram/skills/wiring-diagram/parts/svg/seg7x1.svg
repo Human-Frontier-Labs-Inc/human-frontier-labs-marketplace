@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-authored SINGLE-digit 7-segment display, bare 10-pin package (no driver chip).
+     Pin order matches the common 0.56" parts (5161AS common-cathode / 5161BS common-anode):
+     bottom row left->right = pins 1..5, top row left->right = pins 10..6.
+       1 E    2 D    3 COM   4 C    5 DP
+      10 G    9 F    8 COM   7 A    6 B
+     BOTH com pins are the same node internally — wiring either one is enough.
+     VERIFY against your own part number before wiring — pinouts differ between models. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0.56in" height="0.62in" viewBox="0 0 56 62">
+ <g id="breadboard">
+  <!-- body -->
+  <rect x="4" y="8" width="48" height="40" rx="1.5" fill="#1b1b1f"/>
+  <rect x="4" y="8" width="48" height="40" rx="1.5" fill="none" stroke="#3a3a42" stroke-width="0.6"/>
+
+  <!-- the digit: 7-segment glyph showing "8" faintly (off state) -->
+  <g fill="#2b2b33" transform="translate(18,13)">
+   <rect x="3" y="0" width="12" height="2.6" rx="1"/><rect x="15" y="2" width="2.6" height="10" rx="1"/>
+   <rect x="15" y="14" width="2.6" height="10" rx="1"/><rect x="3" y="24" width="12" height="2.6" rx="1"/>
+   <rect x="1" y="14" width="2.6" height="10" rx="1"/><rect x="1" y="2" width="2.6" height="10" rx="1"/>
+   <rect x="3" y="12" width="12" height="2.6" rx="1"/>
+  </g>
+  <!-- decimal point -->
+  <circle cx="39" cy="38" r="1.6" fill="#2b2b33"/>
+
+  <!-- BOTTOM row pins 1..5 (left to right) -->
+  <g fill="#c9c9c9">
+   <rect id="connector0pin" x="8"  y="48" width="2" height="8"/>
+   <rect id="connector1pin" x="18" y="48" width="2" height="8"/>
+   <rect id="connector2pin" x="28" y="48" width="2" height="8"/>
+   <rect id="connector3pin" x="38" y="48" width="2" height="8"/>
+   <rect id="connector4pin" x="48" y="48" width="2" height="8"/>
+   <!-- TOP row pins 10..6 (left to right) -->
+   <rect id="connector9pin" x="8"  y="2" width="2" height="6"/>
+   <rect id="connector8pin" x="18" y="2" width="2" height="6"/>
+   <rect id="connector7pin" x="28" y="2" width="2" height="6"/>
+   <rect id="connector6pin" x="38" y="2" width="2" height="6"/>
+   <rect id="connector5pin" x="48" y="2" width="2" height="6"/>
+  </g>
+ </g>
+</svg>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-microsd-card. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="110" viewBox="50.7 -16.6 60.0 109.5">
+ <g id="breadboard">
+  <rect x="54.7" y="-12.6" width="52.0" height="101.5" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="76.7" y="38.1" font-family="monospace" font-size="9" fill="#9aa6bb" text-anchor="middle">microsd-card</text>
+  <rect id="connector0pin" x="74.5" y="7.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="74.5" y="16.7" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="74.5" y="26.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="74.5" y="36.0" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector4pin" x="74.5" y="45.4" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector5pin" x="74.5" y="55.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector6pin" x="74.5" y="64.7" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

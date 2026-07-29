@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-franzininho. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="134" viewBox="106.7 -17.9 137.8 134.4">
+ <g id="breadboard">
+  <rect x="110.7" y="-13.9" width="129.8" height="126.4" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="175.6" y="49.3" font-family="monospace" font-size="16" fill="#9aa6bb" text-anchor="middle">franzininho</text>
+  <rect id="connector0pin" x="216.3" y="21.1" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="216.3" y="30.7" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="216.3" y="40.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="216.3" y="50.0" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector4pin" x="216.3" y="59.5" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector5pin" x="216.3" y="69.0" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector6pin" x="216.3" y="78.7" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector7pin" x="216.3" y="88.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector8pin" x="130.5" y="5.9" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector9pin" x="140.7" y="5.9" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector10pin" x="150.8" y="5.9" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

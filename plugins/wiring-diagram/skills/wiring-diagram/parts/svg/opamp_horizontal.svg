@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-authored op-amp DIP-style body, 5 legs: IN-, IN+, OUT, V+, V-. Legibility over
+     photographic realism: inputs left, output right, rails top/bottom (op-amp symbol layout
+     on a DIP body). Terminal ids match parts/index.json. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0.60in" height="0.44in" viewBox="0 0 60 44">
+ <g id="breadboard">
+  <!-- legs (silver) -->
+  <rect x="0"  y="10.5" width="10" height="3" fill="#8C8C8C"/>
+  <rect x="0"  y="30.5" width="10" height="3" fill="#8C8C8C"/>
+  <rect x="50" y="20.5" width="10" height="3" fill="#8C8C8C"/>
+  <rect x="20.5" y="0"  width="3" height="6" fill="#8C8C8C"/>
+  <rect x="20.5" y="38" width="3" height="6" fill="#8C8C8C"/>
+  <!-- DIP body -->
+  <rect x="10" y="6" width="40" height="32" rx="1.6" fill="#1b1b1b"/>
+  <path d="M 14 6 a 3 3 0 0 0 6 0 z" fill="#2c2c2c"/>
+  <circle cx="40" cy="11" r="1.4" fill="#3a3a3a"/>
+  <text x="30" y="25" fill="#dcdcdc" font-family="monospace" font-size="7" font-weight="700" text-anchor="middle">OP-AMP</text>
+  <!-- pin position markers (where gen.py attaches wires) -->
+  <rect id="connector0pin" x="0"   y="10.5" width="3" height="3" fill="#8C8C8C"/>
+  <rect id="connector1pin" x="0"   y="30.5" width="3" height="3" fill="#8C8C8C"/>
+  <rect id="connector2pin" x="50"  y="20.5" width="3" height="3" fill="#8C8C8C"/>
+  <rect id="connector3pin" x="20.5" y="0"  width="3" height="3" fill="#8C8C8C"/>
+  <rect id="connector4pin" x="20.5" y="38" width="3" height="3" fill="#8C8C8C"/>
+ </g>
+</svg>

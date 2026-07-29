@@ -1,0 +1,36 @@
+{
+  "title": "Pico voice gadget — Pico + ST7789 + INMP441 mic + LiPo charger/boost",
+  "width": 1200, "height": 760, "routing": "ortho",
+  "components": [
+    { "type": "bus", "id": "v5",  "x1": 120, "x2": 1080, "y": 60,  "label": "5V",  "color": "red" },
+    { "type": "bus", "id": "3v3", "x1": 120, "x2": 1080, "y": 160, "label": "3V3", "color": "red" },
+    { "type": "bus", "id": "gnd", "x1": 120, "x2": 1080, "y": 700, "label": "GND", "color": "black" },
+    { "id": "chg1",  "part": "charger", "x": 120, "y": 420, "label": "USB LiPo charger+boost" },
+    { "id": "pico1", "part": "pico",    "x": 480, "y": 400, "label": "Pico" },
+    { "id": "lcd1",  "part": "st7789",  "x": 980, "y": 320, "label": "ST7789 240x240" },
+    { "id": "mic1",  "part": "inmp441", "x": 560, "y": 640, "label": "INMP441 mic" }
+  ],
+  "wires": [
+    { "from": ["chg1", "5V"],   "to": ["v5"],  "color": "red" },
+    { "from": ["chg1", "GND"],  "to": ["gnd"], "color": "black" },
+    { "from": ["pico1", "VSYS"], "to": ["v5"],  "color": "red" },
+    { "from": ["pico1", "GND1"], "to": ["gnd"], "color": "black" },
+    { "from": ["pico1", "3V3"],  "to": ["3v3"], "color": "red" },
+
+    { "from": ["lcd1", "VIN"],   "to": ["3v3"], "color": "red" },
+    { "from": ["lcd1", "LITE"],  "to": ["3v3"], "color": "red" },
+    { "from": ["lcd1", "GND"],   "to": ["gnd"], "color": "black" },
+    { "from": ["lcd1", "SCK"],    "to": ["pico1", "GP18"], "color": "green" },
+    { "from": ["lcd1", "MOSI"],   "to": ["pico1", "GP19"], "color": "blue" },
+    { "from": ["lcd1", "TFT_CS"], "to": ["pico1", "GP17"], "color": "orange" },
+    { "from": ["lcd1", "DC"],     "to": ["pico1", "GP16"], "color": "violet" },
+    { "from": ["lcd1", "RST"],    "to": ["pico1", "GP20"], "color": "brown" },
+
+    { "from": ["mic1", "VDD"],  "to": ["3v3"], "color": "red" },
+    { "from": ["mic1", "GND"],  "to": ["gnd"], "color": "black" },
+    { "from": ["mic1", "L/R"],  "to": ["gnd"], "color": "black" },
+    { "from": ["mic1", "SCK"],  "to": ["pico1", "GP2"], "color": "green" },
+    { "from": ["mic1", "WS"],   "to": ["pico1", "GP3"], "color": "blue" },
+    { "from": ["mic1", "SD"],   "to": ["pico1", "GP4"], "color": "orange" }
+  ]
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-dht22. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="81" height="52" viewBox="-11.0 88.9 80.8 52.0">
+ <g id="breadboard">
+  <rect x="-7.0" y="92.9" width="72.8" height="44.0" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="29.4" y="114.9" font-family="monospace" font-size="16" fill="#9aa6bb" text-anchor="middle">dht22</text>
+  <rect id="connector0pin" x="12.8" y="112.7" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="22.3" y="112.7" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="31.9" y="112.7" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="41.6" y="112.7" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

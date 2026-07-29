@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-hc-sr04. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="82" height="52" viewBox="45.3 68.5 82.0 52.0">
+ <g id="breadboard">
+  <rect x="49.3" y="72.5" width="74.0" height="44.0" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="86.3" y="94.5" font-family="monospace" font-size="16" fill="#9aa6bb" text-anchor="middle">hc-sr04</text>
+  <rect id="connector0pin" x="69.1" y="92.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="79.1" y="92.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="89.1" y="92.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="99.1" y="92.3" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-authored COB LED filament stick, 38mm, ~3V DC, 2 leads (NOT addressable).
+     The Edison-bulb style flexible filament: a strip of tiny LED dice under phosphor.
+     Polarity matters — it is a diode string, it only lights one way round.
+     Forward voltage is ~3V; it MUST have a series current-limiting resistor.
+     Lead wires are flexible, so the two ends can go anywhere in a sculpture. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1.60in" height="0.24in" viewBox="0 0 160 24">
+ <g id="breadboard">
+  <!-- lead wires -->
+  <rect x="0"   y="11" width="16" height="2" fill="#b0b0b0"/>
+  <rect x="144" y="11" width="16" height="2" fill="#b0b0b0"/>
+
+  <!-- filament substrate (warm phosphor) -->
+  <rect x="16" y="5" width="128" height="14" rx="3" fill="#f2c46a"/>
+  <rect x="16" y="5" width="128" height="14" rx="3" fill="none" stroke="#c99a3e" stroke-width="0.7"/>
+  <!-- glow highlight along the top -->
+  <rect x="19" y="7.5" width="122" height="3" rx="1.5" fill="#fbe3ac" opacity="0.85"/>
+
+  <!-- LED dice visible under the phosphor -->
+  <g fill="#cf9b3c" opacity="0.55">
+   <rect x="23"  y="10" width="6" height="4" rx="0.8"/><rect x="36"  y="10" width="6" height="4" rx="0.8"/>
+   <rect x="49"  y="10" width="6" height="4" rx="0.8"/><rect x="62"  y="10" width="6" height="4" rx="0.8"/>
+   <rect x="75"  y="10" width="6" height="4" rx="0.8"/><rect x="88"  y="10" width="6" height="4" rx="0.8"/>
+   <rect x="101" y="10" width="6" height="4" rx="0.8"/><rect x="114" y="10" width="6" height="4" rx="0.8"/>
+   <rect x="127" y="10" width="6" height="4" rx="0.8"/>
+  </g>
+
+  <!-- polarity marks -->
+  <g fill="#7a5a18" font-family="monospace" font-size="7">
+   <text x="19" y="4.5">+</text>
+   <text x="137" y="4.5">-</text>
+  </g>
+
+  <!-- terminals -->
+  <g fill="#c9c9c9">
+   <rect id="connector0pin" x="0"   y="10" width="4" height="4"/>
+   <rect id="connector1pin" x="156" y="10" width="4" height="4"/>
+  </g>
+ </g>
+</svg>

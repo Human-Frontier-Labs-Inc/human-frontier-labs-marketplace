@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-pushbutton. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="119" height="71" viewBox="-26.0 -13.0 119.0 71.0">
+ <g id="breadboard">
+  <rect x="-22.0" y="-9.0" width="111.0" height="63.0" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="33.5" y="22.5" font-family="monospace" font-size="16" fill="#9aa6bb" text-anchor="middle">pushbutton</text>
+  <rect id="connector0pin" x="-2.2" y="10.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="-2.2" y="29.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="64.8" y="10.8" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="64.8" y="29.8" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from vendor/wokwi-elements by gen_wokwi_parts.py — do not hand-edit.
+     Source element: wokwi-gas-sensor. Pin coordinates are Wokwi's own. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="82" viewBox="111.0 -9.5 60.0 81.7">
+ <g id="breadboard">
+  <rect x="115.0" y="-5.5" width="52.0" height="73.7" rx="4" fill="#20242e" stroke="#4b5566" stroke-width="1.2"/>
+  <text x="137.0" y="31.4" font-family="monospace" font-size="9" fill="#9aa6bb" text-anchor="middle">gas-sensor</text>
+  <rect id="connector0pin" x="134.8" y="14.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector1pin" x="134.8" y="24.2" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector2pin" x="134.8" y="34.3" width="4.4" height="4.4" fill="#c9a227"/>
+  <rect id="connector3pin" x="134.8" y="44.0" width="4.4" height="4.4" fill="#c9a227"/>
+ </g>
+</svg>

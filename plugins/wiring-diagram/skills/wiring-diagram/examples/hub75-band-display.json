@@ -1,0 +1,29 @@
+{
+  "title": "Band conductor display — 64×32 HUB75 panel → ESP32 WROOM-32E</h1><div style=\"position:absolute;left:20px;top:34px;max-width:1560px;font:11px ui-monospace,monospace;color:#5a6b73;line-height:1.5\">Green/Blue are corrected in firmware — wire straight as shown.<br>Pin 1 = notch/arrow on the ribbon connector; getting it backwards scrambles rows/colors.</div><h1 style=\"display:none\">",
+  "width": 1650, "height": 1060, "routing": "ortho",
+  "components": [
+    { "type": "bus", "id": "v5supply", "x1": 520, "x2": 1600, "y": 50, "label": "5V 4A SUPPLY", "color": "red" },
+    { "type": "bus", "id": "gnd", "x1": 90, "x2": 1600, "y": 1010, "label": "GND (common)", "color": "black" },
+    { "id": "panel", "part": "hub75panel", "x": 90, "y": 150, "w": 680, "label": "64×32 HUB75 Panel (rear view)" },
+    { "id": "esp1", "part": "esp32wroom32e", "x": 1080, "y": 150, "w": 340, "label": "ESP32-WROOM-32E DevKitC" }
+  ],
+  "wires": [
+    { "from": ["panel", "R1"],  "to": ["esp1", "GPIO25"], "color": "#ff8787" },
+    { "from": ["panel", "G1"],  "to": ["esp1", "GPIO26"], "color": "#51cf66" },
+    { "from": ["panel", "B1"],  "to": ["esp1", "GPIO27"], "color": "#4dabf7" },
+    { "from": ["panel", "R2"],  "to": ["esp1", "GPIO14"], "color": "#c2255c" },
+    { "from": ["panel", "G2"],  "to": ["esp1", "GPIO12"], "color": "#2f9e44" },
+    { "from": ["panel", "B2"],  "to": ["esp1", "GPIO13"], "color": "#1864ab" },
+    { "from": ["panel", "A"],   "to": ["esp1", "GPIO23"], "color": "orange" },
+    { "from": ["panel", "B"],   "to": ["esp1", "GPIO19"], "color": "violet" },
+    { "from": ["panel", "C"],   "to": ["esp1", "GPIO5"],  "color": "cyan" },
+    { "from": ["panel", "D"],   "to": ["esp1", "GPIO17"], "color": "brown" },
+    { "from": ["panel", "CLK"], "to": ["esp1", "GPIO16"], "color": "yellow" },
+    { "from": ["panel", "LAT"], "to": ["esp1", "GPIO4"],  "color": "gray" },
+    { "from": ["panel", "OE"],  "to": ["esp1", "GPIO15"], "color": "#ae3ec9" },
+    { "from": ["panel", "GND"],     "to": ["gnd"], "color": "black" },
+    { "from": ["panel", "PWRGND"], "to": ["gnd"], "color": "black" },
+    { "from": ["panel", "PWR5V"],  "to": ["v5supply"], "color": "red" },
+    { "from": ["esp1", "GND"],      "to": ["gnd"], "color": "black" }
+  ]
+}
