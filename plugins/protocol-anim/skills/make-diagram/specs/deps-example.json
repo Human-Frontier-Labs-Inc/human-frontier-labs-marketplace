@@ -1,0 +1,25 @@
+{
+  "kind": "deps",
+  "title": "Example: shared chat core",
+  "subtitle": "Illustrative only. Three apps each had their own chat parts; now one core package, web owns the UI, partner copies it.",
+  "nodes": [
+    { "id": "partner", "icon": "laptop", "label": "Partner app", "sub": "separate repo" },
+    { "id": "web", "icon": "desktop", "label": "Web", "sub": "apps/web" },
+    { "id": "mobile", "icon": "mobiledevice", "label": "Mobile", "sub": "apps/mobile" },
+    { "id": "core", "icon": "package-module", "label": "core", "sub": "packages/core" }
+  ],
+  "before": {
+    "note": "Each app had its own chat row format and bubble; the partner's copy had drifted.",
+    "owns": { "web": ["chat rows", "bubble"], "mobile": ["chat rows", "bubble"], "partner": ["chat rows (old)"] },
+    "edges": [ { "from": "partner", "to": "web", "kind": "drift", "ref": "example" } ]
+  },
+  "after": {
+    "note": "core owns the chat model; web owns the screen parts; partner copies them byte-for-byte under a drift check.",
+    "owns": { "core": ["chat model", "history", "tool-run summary"], "web": ["renderer registry", "bubble", "tool-run group"], "partner": ["own rows only"] },
+    "edges": [
+      { "from": "web", "to": "core", "kind": "uses", "ref": "example" },
+      { "from": "mobile", "to": "core", "kind": "uses", "ref": "example" },
+      { "from": "partner", "to": "web", "kind": "copies", "label": "copies + check", "ref": "example" }
+    ]
+  }
+}

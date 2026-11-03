@@ -1,0 +1,125 @@
+{
+  "title": "DeepSeek serving path",
+  "subtitle": "pi -> router -> IAP tunnel -> on-box Bifrost :8080 -> SGLang slots :8000 / :8001",
+  "nodes": [
+    {
+      "id": "pi",
+      "icon": "laptop",
+      "label": "pi",
+      "sub": "coding agent"
+    },
+    {
+      "id": "router",
+      "icon": "router",
+      "label": "router",
+      "sub": "picks profile"
+    },
+    {
+      "id": "iap",
+      "icon": "firewall",
+      "label": "IAP tunnel",
+      "sub": "self-signed JWT"
+    },
+    {
+      "id": "bifrost",
+      "icon": "loadbalancer",
+      "label": "Bifrost",
+      "sub": ":8080"
+    },
+    {
+      "id": "s0",
+      "icon": "server",
+      "label": "SGLang",
+      "sub": ":8000 flash"
+    },
+    {
+      "id": "s1",
+      "icon": "server",
+      "label": "SGLang",
+      "sub": ":8001 abliterated"
+    }
+  ],
+  "steps": [
+    {
+      "from": "pi",
+      "to": "router",
+      "label": "POST /v1/messages",
+      "note": "pi sends an Anthropic-shaped request."
+    },
+    {
+      "from": "router",
+      "to": "iap",
+      "label": "+ IAP JWT",
+      "color": "auth",
+      "note": "router signs a self-signed JWT (aud={url}/*) and opens the IAP tunnel."
+    },
+    {
+      "from": "iap",
+      "to": "bifrost",
+      "label": "tunnel :8080",
+      "note": "IAP verifies the token and forwards to on-box Bifrost."
+    },
+    {
+      "from": "bifrost",
+      "to": "s0",
+      "label": "vllm/deepseek-v4-flash",
+      "note": "Bifrost maps the model name to the :8000 slot (GPUs 0-3)."
+    },
+    {
+      "from": "s0",
+      "to": "bifrost",
+      "label": "SSE tokens",
+      "color": "res",
+      "note": "SGLang streams tokens back."
+    },
+    {
+      "from": "bifrost",
+      "to": "iap",
+      "label": "SSE",
+      "color": "res"
+    },
+    {
+      "from": "iap",
+      "to": "router",
+      "label": "SSE",
+      "color": "res"
+    },
+    {
+      "from": "router",
+      "to": "pi",
+      "label": "200 stream",
+      "color": "res",
+      "note": "pi renders the stream."
+    },
+    {
+      "from": "pi",
+      "to": "router",
+      "label": "model=...-abliterated",
+      "note": "Second request targets the other profile."
+    },
+    {
+      "from": "router",
+      "to": "iap",
+      "label": "+ IAP JWT",
+      "color": "auth"
+    },
+    {
+      "from": "iap",
+      "to": "bifrost",
+      "label": "tunnel :8080",
+      "note": "Same tunnel."
+    },
+    {
+      "from": "bifrost",
+      "to": "s1",
+      "label": ":8001",
+      "note": "Routed to GPUs 4-7."
+    },
+    {
+      "from": "s1",
+      "to": "bifrost",
+      "label": "SSE tokens",
+      "color": "res"
+    }
+  ]
+}

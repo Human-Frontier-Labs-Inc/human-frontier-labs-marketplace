@@ -23,6 +23,7 @@ Or install individual plugins:
 /plugin add Human-Frontier-Labs-Inc/human-frontier-labs-marketplace/tailscale-sshsync-agent
 /plugin add Human-Frontier-Labs-Inc/human-frontier-labs-marketplace/distributed-gummy-orchestrator
 /plugin add Human-Frontier-Labs-Inc/human-frontier-labs-marketplace/wiring-diagram
+/plugin add Human-Frontier-Labs-Inc/human-frontier-labs-marketplace/protocol-anim
 ```
 
 ---
@@ -219,6 +220,29 @@ Generate pictorial (breadboard-style) wiring diagrams from a small JSON spec —
 
 ---
 
+### Protocol Anim (make-diagram)
+
+**Category**: Development
+**Version**: 1.0.0
+
+Animated isometric diagrams of your codebase, generated from a small JSON spec into one self-contained HTML page.
+
+**Features:**
+- `flow`: one request lifecycle, network view + sequence view, packets fly hop by hop, play/step/speed
+- `deps`: before/after of who uses, copies or drifts from whose code; removed edges fade, ownership moves, new edges fly in
+- Generator owns layout and lint: no coordinates, every hop/edge must cite `file:line`, fails loud on bad specs
+- Zero dependencies, light/dark, phone layout; headless screenshot script for self-checking
+- Icons: Isoflow isopack (MIT), recolored to theme
+
+**Use When:**
+- "make a diagram of how a chat message flows", "architecture diagram", "sequence diagram"
+- "before/after of the refactor: who imports what"
+
+**Not For:**
+- Feature lists, timelines, roadmaps, org charts
+
+---
+
 ## Plugin Categories
 
 ### Coding Standards
@@ -228,6 +252,7 @@ Generate pictorial (breadboard-style) wiring diagrams from a small JSON spec —
 - **bubbletea-designer** - TUI design automation
 - **bubbletea-maintenance** - TUI debugging and optimization
 - **distributed-gummy-orchestrator** - Distributed AI agent orchestration
+- **protocol-anim** - Animated isometric architecture and dependency diagrams
 
 ### Infrastructure
 - **tailscale-sshsync-agent** - Distributed workload management and file sharing

@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Public Claude Code plugin marketplace - TUI tools, coding standards, AI agent infrastructure, and design methodology",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "pluginRoot": "./plugins"
   },
   "plugins": [
@@ -274,7 +274,7 @@
     {
       "name": "effective-expo",
       "source": "./plugins/effective-expo",
-      "description": "Architecture guidance for cross-platform Expo apps (iOS, Android, web) from one codebase \u2014 keeps a growing app factored without over-building it. Share the brains (TypeScript logic), not the UI; add structure only when it earns its place. Covers expo-router, monorepo layout, platform divergence, NativeWind, EAS Build/Update, and version-specific SDK/config gotchas (autolinking, New Architecture, runtimeVersion, EXPO_PUBLIC secrets). Use when building or extending an Expo / React Native app. Proven: beat no-skill 9-1 pairwise on a multi-turn cross-platform drift benchmark.",
+      "description": "Architecture guidance for cross-platform Expo apps (iOS, Android, web) from one codebase — keeps a growing app factored without over-building it. Share the brains (TypeScript logic), not the UI; add structure only when it earns its place. Covers expo-router, monorepo layout, platform divergence, NativeWind, EAS Build/Update, and version-specific SDK/config gotchas (autolinking, New Architecture, runtimeVersion, EXPO_PUBLIC secrets). Use when building or extending an Expo / React Native app. Proven: beat no-skill 9-1 pairwise on a multi-turn cross-platform drift benchmark.",
       "version": "1.0.0",
       "author": {
         "name": "William VanSickle III"
@@ -299,7 +299,7 @@
     {
       "name": "opencode-harness",
       "source": "./plugins/opencode-harness",
-      "description": "Set up and use the OpenCode 'zen' model harness in any project \u2014 route agent work to cheaper models by capability (fast=kimi-k2.6, reasoning-heavy/code-generation=glm-5.2) to save Claude's token budget, with Claude orchestrating and validating. One-command setup writes ~/.config/vinay-agent/config.toml and tests both models end-to-end; ask.sh calls a profile; /opencode-harness command included. Built by dogfooding \u2014 measured routing findings included. Use when integrating OpenCode, offloading reasoning/codegen to a cheap endpoint, or deciding which model a task should go to.",
+      "description": "Set up and use the OpenCode 'zen' model harness in any project — route agent work to cheaper models by capability (fast=kimi-k2.6, reasoning-heavy/code-generation=glm-5.2) to save Claude's token budget, with Claude orchestrating and validating. One-command setup writes ~/.config/vinay-agent/config.toml and tests both models end-to-end; ask.sh calls a profile; /opencode-harness command included. Built by dogfooding — measured routing findings included. Use when integrating OpenCode, offloading reasoning/codegen to a cheap endpoint, or deciding which model a task should go to.",
       "version": "1.0.0",
       "author": {
         "name": "William VanSickle III"
@@ -323,7 +323,7 @@
     {
       "name": "effective-tmux",
       "source": "./plugins/effective-tmux",
-      "description": "Operate tmux as an agentic multiplexer on a live, shared machine \u2014 run/coordinate parallel background work without mangling the user's or other agents' sessions. For Claude DRIVING the tmux CLI (not configuring tmux). Deterministic ownership (cc- namespacing, exact =name/%id targeting), native coordination (wait-for zero-poll, pane @options IPC), and lifecycle (track/teardown, never kill-server). Includes cc-tmux.sh lifecycle helper. Built measured-first: fills the gap (ownership + coordination primitives) and skips what the model already does well. Proven: closes the gap 3/3 vs no-skill, 6/6 safe on adversarial traps.",
+      "description": "Operate tmux as an agentic multiplexer on a live, shared machine — run/coordinate parallel background work without mangling the user's or other agents' sessions. For Claude DRIVING the tmux CLI (not configuring tmux). Deterministic ownership (cc- namespacing, exact =name/%id targeting), native coordination (wait-for zero-poll, pane @options IPC), and lifecycle (track/teardown, never kill-server). Includes cc-tmux.sh lifecycle helper. Built measured-first: fills the gap (ownership + coordination primitives) and skips what the model already does well. Proven: closes the gap 3/3 vs no-skill, 6/6 safe on adversarial traps.",
       "version": "1.0.0",
       "author": {
         "name": "William VanSickle III"
@@ -347,7 +347,7 @@
     {
       "name": "wiring-diagram",
       "source": "./plugins/wiring-diagram",
-      "description": "Generate pictorial (breadboard-style) wiring diagrams for hardware builds from a small JSON spec \u2014 real Fritzing part photos + clean colored point-to-point wires, rendered offline and headless via Chromium. Use when asked to make, update, or fix a wiring diagram, hookup guide, or 'how do I wire this' picture for an ESP32/Pi/Arduino/discrete-component build. Pictorial, not schematic (the reader can't read schematics); not for PCB layout. v2: anti-convergence router with a measurable `score` subcommand, 65-part catalog (Wokwi auto-generation + Fritzing sourcing), lint_parts.py integrity gate (artwork aliasing, duplicate parts, provenance), 21-case adversarial test harness, circuit importers for Falstad and Wokwi files.",
+      "description": "Generate pictorial (breadboard-style) wiring diagrams for hardware builds from a small JSON spec — real Fritzing part photos + clean colored point-to-point wires, rendered offline and headless via Chromium. Use when asked to make, update, or fix a wiring diagram, hookup guide, or 'how do I wire this' picture for an ESP32/Pi/Arduino/discrete-component build. Pictorial, not schematic (the reader can't read schematics); not for PCB layout. v2: anti-convergence router with a measurable `score` subcommand, 65-part catalog (Wokwi auto-generation + Fritzing sourcing), lint_parts.py integrity gate (artwork aliasing, duplicate parts, provenance), 21-case adversarial test harness, circuit importers for Falstad and Wokwi files.",
       "version": "2.0.0",
       "author": {
         "name": "William VanSickle III"
@@ -362,6 +362,28 @@
         "raspberry-pi",
         "electronics",
         "hookup-guide"
+      ],
+      "license": "MIT",
+      "strict": false
+    },
+    {
+      "name": "protocol-anim",
+      "source": "./plugins/protocol-anim",
+      "description": "Animated isometric architecture diagrams of your codebase from a small JSON spec: one request flow (network + sequence view, packets animated hop by hop) or a before/after of who uses whose code. Zero-dependency Node generator owns layout and lints the spec (no hand-placed coordinates, every hop and edge traced to file:line), outputs one self-contained HTML page with play/step, light/dark, phone layout. Icons: Isoflow isopack (MIT). Skill: /make-diagram.",
+      "version": "1.0.0",
+      "author": {
+        "name": "William VanSickle III"
+      },
+      "category": "development",
+      "keywords": [
+        "diagram",
+        "architecture",
+        "sequence-diagram",
+        "isometric",
+        "animation",
+        "svg",
+        "dependencies",
+        "documentation"
       ],
       "license": "MIT",
       "strict": false
