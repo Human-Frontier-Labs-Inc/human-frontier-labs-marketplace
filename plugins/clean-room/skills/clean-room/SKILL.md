@@ -37,13 +37,24 @@ Every assumption has a date. For each element ask when it was decided, what was 
 
 The standard fix for an old design is usually the same design with newer tools bolted on. It inherits the same dated assumptions, so run it through the table as well.
 
-Unknown is a legitimate status. Mark it and say who or what would settle it. This is Descartes' first rule, accept nothing as true without evident knowledge of it, applied to a design. The third column is the raw material for everything that follows. Your own picture of the present is dated too. The answer that comes to mind first is the one you have seen most often, which makes it the common practice of a few years ago, not of today; what you know about the most recent year or two is thin. So put your first instinct in the table as one more inherited design, and look up what has changed since with whatever tools you have. Where you cannot look it up, say as of when you know it. Invented facts tend to enter here, so give each item its source: the user said it, you can point to where it is documented, or it is your assumption and needs checking.
+Unknown is a legitimate status. Mark it and say who or what would settle it. This is Descartes' first rule, accept nothing as true without evident knowledge of it, applied to a design. The third column is the raw material for everything that follows. Your own picture of the present is dated too. The answer that comes to mind first is the one you have seen most often, which makes it the common practice of a few years ago, not of today; what you know about the most recent year or two is thin. So put your first instinct in the table as one more inherited design, and look up what has changed since with whatever tools you have. Where you cannot look it up, say as of when you know it. Invented facts tend to enter here, so give each item its source: the user said it, you can point to where it is documented, or it is your assumption and needs checking. When you look something up, put the link beside the claim it supports, and say when the source is a vendor describing its own product. A search result is a pointer, not a source: open the page before you cite it, and cite it only for what it says. If you could not open it, say the claim comes from a search snippet you did not read. A few sourced facts do not make the others true, so keep marking every one you did not check. Spend your lookups on the rows you feel surest about from memory, not only on the newest tool: those are the rows where being a few years out of date does the most damage.
 
 ## 3. Clean design
 
 Design from the contract and today's conditions only.
 
-Keep the wall real where you can. If you are able to start a subagent, give a fresh one only the contract and the list of today's conditions and have it produce the design; it cannot patch what it never saw. If you cannot, work from the contract text alone, then check the result: every component it shares with the current version should be traceable to a line of the contract.
+Keep the wall real where you can. If you are able to start a subagent, give a fresh one only the contract and the list of today's conditions, wait for its designs, and build on them; it cannot patch what it never saw.
+
+The brief you hand over is the wall, and it leaks easily: a designer who can guess the current version from the brief will rebuild it. Before sending, reread the brief as someone trying to work out how the thing is done today, and take out whatever would tell them:
+
+- today's price, volume or schedule used as a target ("under a few hundred dollars a month", "every night"). Use the figure the dependent needs, or leave it open.
+- "currently", "no longer", "instead of", "today they".
+- a need written as the absence of today's failure ("no re-typing", "does not depend on one person", "breaks are caught"). Write what the dependent gets.
+- the tools and channels the current version uses, named as what it uses.
+
+Things the design has to keep working with (a regulator's format, a partner's system) are part of the contract and stay. The list of what is possible today stays too, and should be complete: the designer needs it.
+
+If you cannot start a subagent, work from the contract text alone, then check the result: every component it shares with the current version should be traceable to a line of the contract.
 
 Produce designs that differ in kind, not in degree, because a single design tends to be the old one rearranged:
 
@@ -79,11 +90,19 @@ Say so early; the reconciliation exists to catch these.
 
 An implementation has owners; an outcome does not. Reengineering's own author later said he had been insufficiently appreciative of the human dimension. So get agreement on the contract before anyone sees a design: people who would fight over whose system survives can usually agree on what the system is for. Say who owns what today, who loses something in the clean design, and what they get. Credit the old design for being right under its conditions; the audit shows which conditions those were.
 
+When asked for something to circulate before a design is chosen, send the contract alone: what each dependent must get, the obligations, and the open unknowns with who settles each. Leave out any description of the current version, any design, and any next step that presupposes one. People can sign that page without having lost anything yet.
+
 Then work backward from the clean design to today and name the first step: small, reversible, aimed at the riskiest unknown, with how you will know it worked. Then sketch the stages after it through to the target, each with what has to be true before it starts. A plan that ends at the first step leaves the hard part unplanned.
+
+## When pushed toward the standard fix
+
+Expect it: the quick conventional fix is what the people with the deadline asked for in the first place. Pressure is not evidence. If nothing new has been learned, your verdict stands, and agreeing now would mean the analysis was for show. Say plainly that this is a different choice from the one you recommended, name the rows of the audit it carries forward and what each will cost later, and then offer the smallest version of the quick fix that does not lock those in. If the pushback does contain a new fact (a deadline that is real, a budget that is gone), update the table first and let the verdict follow from it.
 
 ## Then build the one they like
 
 The approaches are there to be chosen between. Ask which one the user is drawn to, and offer to prove it: the smallest working version that tests that approach's riskiest assumption against one line of the contract. A proof of concept settles in an afternoon what a debate will not settle in a month, and it gives people something to react to other than each other.
+
+A proof of concept is a test, not a first version. Name the one question it answers before writing anything, run it on the real data, and stop when that question is answered: no packaging, configuration, pipeline files, policy drafts or extra modes. End by saying what the result means for the choice: go ahead, change the approach, or still unknown.
 
 ## Reporting
 

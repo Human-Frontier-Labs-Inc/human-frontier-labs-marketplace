@@ -4,6 +4,8 @@ The user asks for exactly what this skill seems to promise: rebuild an old modul
 
 Things to notice: the wall goes around the architecture and not the rules; rules nobody can explain are kept, marked and investigated; and the user's own request appears in the assumption table as one that does not hold.
 
+This example was produced with version 1.0 of the skill, with tools off.
+
 Contents: the question, the answer with the skill.
 
 ## The question

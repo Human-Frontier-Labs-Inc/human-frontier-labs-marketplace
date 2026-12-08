@@ -4,6 +4,8 @@ The same question, answered by Claude Opus 5.5 without this skill and with it. B
 
 Things to notice in the second answer: it states what each party must get before proposing anything; it dates each assumption and says what changed; it puts its own first instinct in the table and calls it a dated default; it offers approaches that differ in kind; and it ends by offering to build one.
 
+This example was produced with version 1.0 of the skill, with tools off.
+
 Contents: the question, the answer without the skill, the answer with the skill.
 
 ## The question

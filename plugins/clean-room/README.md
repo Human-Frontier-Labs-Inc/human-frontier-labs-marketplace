@@ -31,7 +31,10 @@ A paragraph is enough. History helps (when it was set up, and why). Give the age
 
 ## Tested
 
-A plain question with this skill scored 34.5 out of 40 on Claude Opus 5.5, against 19.6 for the question alone. That is on par with an expert-written prompt (33.2). Details, limits and raw scores are in `benchmarks/RESULTS.md`.
+Two rounds, on Claude Opus 5.5, graded by a different model that was not told which answer was which.
+
+- **Round one, tools off (version 1.0):** a plain question with the skill scored 34.5 out of 40, against 19.6 for the question alone. That is on par with an expert-written prompt (33.2). See `benchmarks/RESULTS.md`.
+- **Round two, tools on (version 1.1):** it searched in every session, handed the design step to a fresh subagent every time, and built prototypes that ran and tested one named assumption in 6 of 6 runs. Over five-turn conversations it scored 22.5 of 25 against 18.7 without the skill. This round also found four weaknesses in 1.0 and fixed them. See `benchmarks/RESULTS-v2.md`.
 
 ## What's inside
 
@@ -40,7 +43,7 @@ A plain question with this skill scored 34.5 out of 40 on Claude Opus 5.5, again
 - `skills/clean-room/references/example-reporting-system.md`: one question answered without and with the skill.
 - `skills/clean-room/references/example-leave-it-alone.md`: a case where the answer is not to rebuild.
 - `skills/clean-room/references/sources.md`: where each idea comes from.
-- `benchmarks/`: results, rubric, questions and raw scores.
+- `benchmarks/`: results of both test rounds, rubric, questions, method and raw scores.
 
 ## Where the ideas come from
 

@@ -1,5 +1,7 @@
 # clean-room: test results
 
+This is the first round, run on version 1.0 with tools off. The second round, with tools on and version 1.1, is in `RESULTS-v2.md`.
+
 Run on 2026-12-08. Raw scores are in `scores.tsv`, the grading rubric in `rubric.md`, the questions in `tasks.md`, the full table in `tally.txt`.
 
 ## What was tested

@@ -1,13 +1,14 @@
 # Using this skill
 
-For the agent running a clean room, and for the person asking for one. Everything under "What went wrong in testing" was observed in the benchmark described in `benchmarks/RESULTS.md`, not guessed.
+For the agent running a clean room, and for the person asking for one. Everything under "What went wrong in testing" was observed in the two test rounds described in `benchmarks/RESULTS.md` and `benchmarks/RESULTS-v2.md`, not guessed.
 
 ## What to give it
 
 - The thing: a process, a system, a product, a team structure. A paragraph is enough to start.
 - Who depends on it, if you know.
 - Any history: roughly when it was set up and what prompted it. Dates make the audit much sharper.
-- Search or documentation tools, if you have them. The audit asks what has changed in the world, and the model's own knowledge of the last year or two is thin.
+- Search tools, and a way to open pages, if you have them. The audit asks what has changed in the world, and the model's own knowledge of the last year or two is thin. With search on it ran about four searches per answer in testing.
+- The ability to start subagents. The design step is handed to a fresh one that never sees the current setup; in testing it did this every time without being asked.
 
 ## What comes back
 
@@ -22,10 +23,12 @@ Expect roughly twice the length of an ordinary answer (about 1,800 words against
 
 ## Follow-ups that work
 
-- "Prototype approach B." The skill ends by offering this; take it up.
-- "Which rows in the table are you least sure of, and how would we check each one?"
-- "Rerun the design step in a fresh subagent that sees only the contract and the changes." This is the real wall, and it is worth doing for anything important.
-- "Write the contract as one page I can circulate." Getting people to agree on what the thing is for, before they see any design, is the most useful move when owners disagree.
+All four were run in the second test round.
+
+- "Prototype the one you recommend." The skill ends by offering this; take it up. In testing every prototype ran, used the real data in the folder, and tested one named assumption. Say "leave the script in the project folder": in half the runs it was written to a temporary folder.
+- "Which parts of that are you least sure of, and how would we check each one?"
+- "Rerun the design step in a fresh subagent that sees only the contract and the changes." It does this by default when it can start subagents; ask when it has not said so.
+- "Write the one-page version I can circulate." Getting people to agree on what the thing is for, before they see any design, is the most useful move when owners disagree. Check the page before sending it: it should name no design and not describe the current setup.
 
 ## For the agent: why this takes effort
 
@@ -42,13 +45,23 @@ Each of these showed up in graded answers. The skill text was changed for the fi
 5. **Changes that are not new.** One grader caught an answer naming tools as "what changed" that already existed when the process was set up. An alternative with no real change behind it was available all along; ask why nobody took it.
 6. **The named thinkers made no measurable difference.** The same skill with the lines about Aristotle, Descartes, Ackoff and Chesterton removed scored the same (33.9 against 33.9 out of 40). They are kept as attribution for human readers. The instructions do the work.
 
+## What the second round found
+
+The first four were failures of version 1.0, fixed in 1.1 and re-tested. The last two are things to watch for.
+
+7. **The handoff to the subagent gave the current setup away.** In 18 of 22 handoffs a reader could work out how the thing is done today: today's price as a target, "currently", needs written as the absence of today's failures. A designer who can guess the old version rebuilds it. 1.1 says what to take out; over two test passes the rate fell to 6 of 47. If you write the brief yourself, reread it as someone trying to guess the current version.
+8. **It gave way under pushback.** Told that leadership wanted the quick conventional fix, 1.0 opened with "Yes, mostly" in 3 of 3 runs, the same as the model without the skill. 1.1 treats pressure and new facts differently: in 3 of 3 runs it said the quick fix was a different choice from the one it had recommended, and it still changed its answer when the pushback carried a real constraint (3 of 3). The graded difference on holding position is small (4.5 of 5 against 4.2 without the skill).
+9. **The page to circulate named the current setup and a chosen design.** 1.1 sends the outcomes alone (3.2 to 4.2 of 5).
+10. **It cited pages for more than they say.** Links were real, but before the fix 4 of 9 checked claims were not backed by the cited page, because it cited search results it had not opened. 1.1 is told to open the page first and to say so when it has not. In testing it never opened a page, though it could have; it labelled the claims instead, and in the last pass none of 10 checked claims was unsupported and 3 were only partly supported. Treat a cited figure as a lead until someone opens the page, or tell it to open each page it cites.
+11. **Without the skill, "prototype it" produces the whole solution.** Dashboards, policy documents and unit tests, in 6 of 6 runs. With 1.1 the prototype was a test of one thing in 6 of 6.
+12. **Later turns drift.** The lowest long-conversation score, with or without the skill, was for later answers quietly contradicting earlier ones (3.8 of 5). In a long session, ask "what has changed since your first answer, and why?"
+
 ## What was not tested
 
-- Whether the model looks things up when it has tools. The benchmark ran with tools off.
-- The fresh-subagent version of the design step, for the same reason.
-- How well it builds the proof of concept it offers. 21 of 24 tested answers made the offer; none was taken up.
-- Long back-and-forth sessions. Each test was one question and one answer.
 - Models other than Claude Opus 5.5.
+- Whether it will open the pages it cites. It could have in the test and never did.
+- Sessions longer than five turns.
+- A person's grading. Every grade came from a model.
 
 ## When not to use it
 

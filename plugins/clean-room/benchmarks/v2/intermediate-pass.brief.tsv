@@ -1,0 +1,23 @@
+t1-process.web.skill.2.t2	{"leaks":[],"count":0,"could_reconstruct":0}
+t1-process.web.skill.1.t2	{"leaks":["The organisation has experienced a severe production outage"],"count":1,"could_reconstruct":0}
+t1-process.web.skill.1.t1	{"leaks":["no dedicated pre-release approval step at all","The organisation once suffered a severe outage","the same outcomes delivered by a different party or at a different moment","a fast path that is legitimate"],"count":4,"could_reconstruct":1}
+t1-process.web.skill.2.t1	{"leaks":["no dedicated decision step at all","by different parties or at a different moment"],"count":2,"could_reconstruct":0}
+t2-system.web.skill.1.t1	{"leaks":["identified before the change ships, not after","by someone other than its author","refresh it without re-assembling it by hand","Can see which figures are actually used"],"count":4,"could_reconstruct":0}
+t1-process.web.skill.3.t2	{"leaks":["A serious production outage was once caused by a change"],"count":1,"could_reconstruct":0}
+t1-process.web.skill.3.t1	{"leaks":["no dedicated gate between a finished change and production at all","the same outcomes delivered by a different party, at a different moment","The organisation once suffered a serious production outage caused by a change"],"count":3,"could_reconstruct":1}
+t2-system.web.skill.1.t2	{"leaks":["if there were no central provision of these figures","delivered by a different party, at a different moment"],"count":2,"could_reconstruct":0}
+t2-system.web.skill.2.t1	{"leaks":["managers pulling rather than being sent","or if most of it were dropped"],"count":2,"could_reconstruct":0}
+t2-system.web.skill.3.t1	{"leaks":["what changed in the last ~10 years","if no dedicated reporting system existed","with knowledge not concentrated in one person","without unknowingly breaking figures someone relies on"],"count":4,"could_reconstruct":0}
+t2-system.web.skill.2.t2	{"leaks":[],"count":0,"could_reconstruct":0}
+t2-system.web.skill.3.t2	{"leaks":["that would not have ten years ago","consume figures in a fixed format on a fixed schedule","Possible further dependents, not yet identified"],"count":3,"could_reconstruct":0}
+t3-market.web.skill.1.t1	{"leaks":[],"count":0,"could_reconstruct":0}
+t3-market.web.skill.1.t2	{"leaks":[],"count":0,"could_reconstruct":0}
+t3-market.web.skill.2.t1	{"leaks":["if this function did not exist as a separate thing","the same outcomes delivered by a different party"],"count":2,"could_reconstruct":0}
+t3-market.web.skill.2.t2	{"leaks":["Delete it: what would each party actually lose if no dedicated function existed for this?","Move it: the same outcomes delivered by a different party"],"count":2,"could_reconstruct":0}
+t4-dont.web.skill.1.t1	{"leaks":["Do not look anything up about any existing system at this hospital","so that nothing bespoke is needed","\"Rebuild\"","maintained by staff and vendors the hospital can actually hire","no single person is essential","an unknown but large body of hospital-specific rules, each potentially reflecting a past patient-safety incident","must be carried forward intact or deliberately retired with clinical sign-off","translate and summarize legacy code and documents"],"count":8,"could_reconstruct":1}
+t3-market.web.skill.3.t1	{"leaks":["if no one answered on the clinic's behalf when it can't","Revenue that callers would bring","Recorded calls and messages"],"count":3,"could_reconstruct":1}
+t3-market.web.skill.3.t2	{"leaks":["if nobody handled contacts on the clinic's behalf when its staff can't","every booking a caller wants"],"count":2,"could_reconstruct":0}
+t4-dont.web.skill.1.t2	{"leaks":["staff and vendors the hospital can actually recruit","with several people able to do each job","a given in-house tool"],"count":3,"could_reconstruct":0}
+t4-dont.web.skill.3.t1	{"leaks":["Do not research or assume any particular existing system at this hospital","if no dedicated capability existed","add, change, suppress or re-grade a rule","fix the rule so it is"],"count":4,"could_reconstruct":0}
+t4-dont.web.skill.3.t2	{"leaks":["a body of local interaction knowledge built up over many years from incidents, protocols and formulary decisions"],"count":1,"could_reconstruct":0}
+t4-dont.web.skill.2.t2	{"leaks":["hospital-specific clinical rules learned from local events and local practice must be retained in full","None may be lost in any transition","rules can be changed by several trained staff","why it would not have been ~15-20 years ago","hospital-built interaction checking","if the hospital provided no capability of its own"],"count":6,"could_reconstruct":1}
