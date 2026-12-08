@@ -387,6 +387,30 @@
       ],
       "license": "MIT",
       "strict": false
+    },
+    {
+      "name": "clean-room",
+      "source": "./plugins/clean-room",
+      "description": "Point it at any process, system, product or team structure that may be antiquated. Rebuilds it from what it does for the people who depend on it, blind to how it is built today: investigates every inherited assumption (when it was made, why, what has changed since in technology and in beliefs about how work is done), then gives several different feasible approaches with pros and cons that deliver the same results or better, says when a rebuild is the wrong call, and offers to prototype the one you pick. Grounded in clean-room reverse engineering, Ackoff, Hammer, Descartes and Chesterton, with sources. Measured on Claude Opus 5.5: 34.5/40 with a plain question vs 19.6 without the skill, on par with an expert-written prompt (33.2).",
+      "version": "1.0.0",
+      "author": {
+        "name": "William VanSickle III"
+      },
+      "category": "methodology",
+      "keywords": [
+        "clean-room",
+        "first-principles",
+        "redesign",
+        "assumptions",
+        "legacy",
+        "process-improvement",
+        "modernization",
+        "idealized-design",
+        "reengineering",
+        "strategy"
+      ],
+      "license": "MIT",
+      "strict": false
     }
   ]
 }
