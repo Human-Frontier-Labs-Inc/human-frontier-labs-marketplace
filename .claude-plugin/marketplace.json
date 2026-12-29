@@ -205,27 +205,6 @@
       "strict": false
     },
     {
-      "name": "claude-peers",
-      "source": "./plugins/claude-peers",
-      "description": "Peer discovery and messaging between Claude Code sessions. UCAN-authenticated, multi-machine, push-delivered. Sessions see each other, send messages, share context automatically. Auto-installs the correct platform binary from GitHub releases on first use.",
-      "version": "0.2.0",
-      "author": {
-        "name": "Human Frontier Labs"
-      },
-      "category": "infrastructure",
-      "keywords": [
-        "peers",
-        "multi-agent",
-        "fleet",
-        "messaging",
-        "mcp",
-        "ucan",
-        "distributed"
-      ],
-      "license": "MIT",
-      "strict": false
-    },
-    {
       "name": "effective-esp32",
       "source": "./plugins/effective-esp32",
       "description": "Embedded systems design for ESP32/Arduino. Built from a measured baseline: skips re-teaching the architecture Claude already does well and fills the two gaps it misses -- exact ISR primitives (IRAM_ATTR + FromISR + portYIELD_FROM_ISR) and measure-before-tune validation. Proven: blind 12-iter benchmark vs authority rubric, 24.25/25, beat no-skill baseline 12-0-0.",
